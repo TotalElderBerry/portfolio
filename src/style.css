@@ -126,6 +126,17 @@ a {
   object-fit: contain;
 }
 
+.reveal--armed {
+  transition:
+    opacity 400ms ease-out,
+    transform 400ms ease-out;
+}
+
+.reveal--armed:not(.reveal--shown) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
 @media (max-width: 420px) {
   .site-header nav {
     gap: 0.5rem 0.85rem;
@@ -143,5 +154,16 @@ a {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+
+  .reveal--armed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reveal--armed:not(.reveal--shown) {
+    opacity: 1;
+    transform: none;
   }
 }
