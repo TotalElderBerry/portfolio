@@ -84,12 +84,14 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene }
         <div class="grid gap-4">
           <Reveal v-for="(project, index) in featuredProjects" :key="project.name" as="div" :delay="index * 60">
             <article class="project-item grid gap-6 border border-slate-200 bg-white p-5 sm:p-6" :class="{ 'md:grid-cols-[240px_1fr]': project.scene || project.image }">
-              <div v-if="project.scene" class="scene-cell">
-                <component :is="scenes[project.scene]" />
+              <div v-if="project.scene || project.image" class="grid content-start gap-4">
+                <div v-if="project.scene" class="scene-cell">
+                  <component :is="scenes[project.scene]" />
+                </div>
+                <a v-if="project.image" :href="project.url" target="_blank" rel="noreferrer" class="block" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
+                  <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/9] w-full object-cover object-top" loading="lazy" decoding="async">
+                </a>
               </div>
-              <a v-else-if="project.image" :href="project.url" target="_blank" rel="noreferrer" class="block self-start" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
-                <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/9] w-full object-cover object-top" loading="lazy" decoding="async">
-              </a>
               <div class="min-w-0">
                 <p class="mb-2 text-sm font-medium text-slate-500">{{ project.focus }}</p>
                 <h3 class="mb-1 text-xl font-semibold tracking-tight text-slate-900">

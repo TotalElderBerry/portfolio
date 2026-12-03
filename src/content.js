@@ -44,6 +44,8 @@ export const featuredProjects = [
   {
     name: 'Aurora',
     url: 'https://aurora.skloud.app/',
+    image: '/images/aurora-home.jpg',
+    imageAlt: 'Aurora homepage inviting residents to see how their SK council spends its budget',
     description:
       'AI-assisted council planning with verifiable financial records and clearer public transparency.',
     focus: 'Council planning',

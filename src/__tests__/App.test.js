@@ -36,6 +36,14 @@ describe('App', () => {
     expect(tags(row('SKLoud'))).toEqual(['Built with AI tools'])
   })
 
+  it('keeps project screenshots alongside scenes', () => {
+    for (const name of ['NativeCamp', 'Aurora']) {
+      expect(row(name).find('.scene svg').exists()).toBe(true)
+      expect(row(name).find('img.project-preview').exists()).toBe(true)
+    }
+    expect(row('Aurora').find('img').attributes('src')).toBe('/images/aurora-home.jpg')
+  })
+
   it('other company work rows show Built with AI tools', () => {
     const items = wrapper.findAll('#other-work article')
     expect(items.length).toBeGreaterThan(0)
