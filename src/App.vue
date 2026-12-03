@@ -78,7 +78,7 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene }
             <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Products I helped shape and build</h2>
           </div>
           <!-- DRAFT: Brian to confirm -->
-          <p class="max-w-md text-sm leading-6 text-slate-600">Products used widely in the Philippines, some with AI built into the experience.</p>
+          <p class="max-w-md text-sm leading-6 text-slate-600">Products I've built and shipped, some with AI built into the experience.</p>
         </Reveal>
 
         <div class="grid gap-4">

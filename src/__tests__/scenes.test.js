@@ -37,6 +37,15 @@ describe('scenes', () => {
     expect(w.findAll('[data-part="command"]').map((n) => n.text())).toEqual(commands)
   })
 
+  it('workflow bubble suggests one label per command, in order', () => {
+    const w = mount(WorkflowScene, { props: { commands } })
+    expect(w.findAll('[data-part="suggestion"]').map((n) => n.text())).toEqual([
+      '\u2726 branch?',
+      '\u2726 commit?',
+      '\u2726 pr?',
+    ])
+  })
+
   it('reduced motion renders static frame', async () => {
     window.matchMedia = vi.fn().mockReturnValue({
       matches: true,

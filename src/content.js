@@ -5,7 +5,7 @@ export const hero = {
   headline: 'Full-stack developer who builds with AI, and builds AI into products.',
   // DRAFT: Brian to confirm
   intro:
-    "I'm Brian Keith G. Lisondra. I ship web products end to end with Claude Code and Codex in my workflow, with planning, review and tests in the loop, and I integrate AI features like real-time voice teachers into the products themselves.",
+    "I'm Brian Keith G. Lisondra. I ship web products end to end with Claude Code and Codex in my workflow, with planning, review and tests in the loop, and I work on products with AI built in, like real-time voice teachers.",
   // DRAFT: Brian to confirm
   stackLine: 'Vue · Laravel · Rust · Claude Code · OpenAI Codex',
 }
@@ -13,7 +13,7 @@ export const hero = {
 export const workflow = {
   // DRAFT: Brian to confirm
   intro:
-    "Day to day I build with Claude Code and OpenAI Codex, using SKLoud's workflow kits to keep every change planned, reviewed and tested.",
+    "Day to day I build with Claude Code and OpenAI Codex, using SKLoud's workflow kits to keep changes planned, reviewed and tested.",
   // DRAFT: Brian to confirm
   steps: [
     { title: 'Plan', detail: 'Break the change into small, testable steps before writing code.' },

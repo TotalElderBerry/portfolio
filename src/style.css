@@ -197,3 +197,7 @@ a {
   justify-content: center;
   min-width: 0;
 }
+
+@media print {
+  .reveal--armed { opacity: 1 !important; transform: none !important; }
+}

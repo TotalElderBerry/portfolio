@@ -7,6 +7,7 @@ defineProps({
   commands: { type: Array, required: true },
 })
 const colors = ['#9fd0a8', '#a8c3e0', '#e8c48a']
+const suggestion = (cmd) => `${cmd.split(':').pop()}?`
 </script>
 
 <template>
@@ -31,9 +32,21 @@ const colors = ['#9fd0a8', '#a8c3e0', '#e8c48a']
       >{{ cmd }}</text>
     </g>
     <g transform="translate(4 78)"><ProgrammerCharacter pose="typing" :animated="animated" /></g>
-    <g transform="translate(164 96)">
+    <g transform="translate(164 96)" class="scn-wf">
       <RobotBuddy mood="suggest" :animated="animated">
-        <text x="57" y="-8" text-anchor="middle" font-size="9" fill="#526b82" font-family="system-ui, sans-serif">&#10022; fix?</text>
+        <text
+          v-for="(cmd, i) in commands"
+          :key="cmd"
+          data-part="suggestion"
+          :class="['scn-sug', { 'scn-sug--last': i === commands.length - 1 }]"
+          :style="{ '--i': i }"
+          x="57"
+          y="-8"
+          text-anchor="middle"
+          font-size="9"
+          fill="#526b82"
+          font-family="system-ui, sans-serif"
+        >&#10022; {{ suggestion(cmd) }}</text>
       </RobotBuddy>
     </g>
   </SceneFrame>
