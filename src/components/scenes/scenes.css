@@ -9,6 +9,8 @@
 .scn-cmd { animation: scn-cmd 4s infinite both; animation-delay: calc(var(--i, 0) * .8s); }
 .scn-bar { transform-box: fill-box; transform-origin: center; animation: scn-bar .8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .1s); }
 .scn-card { animation: scn-card 4s infinite both; }
+@keyframes scn-grow { 0%,30% { transform: scaleY(0) } 50%,100% { transform: scaleY(1) } }
+.scn-grow { transform-box: fill-box; transform-origin: bottom; animation: scn-grow 4s infinite both; animation-delay: calc(var(--i, 0) * .15s); }
 
 /* final frame: everything visible, nothing moving */
 .scene--static .scn-cmd,
@@ -16,6 +18,7 @@
 .scene--static .scn-sug { animation: none !important; opacity: 0; }
 .scene--static .scn-sug--last { opacity: 1; }
 .scene--static .scn-bar { animation: none !important; transform: scaleY(.7); }
+.scene--static .scn-grow { transform: none; }
 .scene--static * { animation: none !important; }
 .scene--paused * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
@@ -23,4 +26,5 @@
   .scn-sug { animation: none !important; opacity: 0; }
   .scn-sug--last { opacity: 1; }
   .scn-bar { animation: none !important; }
+  .scn-grow { animation: none !important; transform: none; }
 }

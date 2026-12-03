@@ -5,6 +5,7 @@ import HeroScene from '../components/scenes/HeroScene.vue'
 import WorkflowScene from '../components/scenes/WorkflowScene.vue'
 import TeacherScene from '../components/scenes/TeacherScene.vue'
 import AuroraScene from '../components/scenes/AuroraScene.vue'
+import InsightsScene from '../components/scenes/InsightsScene.vue'
 
 const commands = ['/devkit:branch', '/devkit:commit', '/devkit:pr']
 const originalIO = window.IntersectionObserver
@@ -24,6 +25,7 @@ describe('scenes', () => {
       mount(WorkflowScene, { props: { commands } }),
       mount(TeacherScene),
       mount(AuroraScene),
+      mount(InsightsScene),
     ]
     for (const w of all) {
       const svg = w.find('svg[aria-hidden="true"]')
@@ -58,6 +60,12 @@ describe('scenes', () => {
     expect(w.find('g.programmer').classes()).toContain('is-static')
     expect(w.find('g.buddy').classes()).toContain('is-static')
     expect(w.find('[data-part="suggested-card"]').exists()).toBe(true)
+  })
+
+  it('insights scene shows an insight card with three chart bars', () => {
+    const w = mount(InsightsScene)
+    expect(w.find('[data-part="insight-card"]').exists()).toBe(true)
+    expect(w.findAll('[data-part="insight-bar"]')).toHaveLength(3)
   })
 
   it('scene pauses when out of view', async () => {

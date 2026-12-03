@@ -5,9 +5,10 @@ import Reveal from './components/Reveal.vue'
 import HeroScene from './components/scenes/HeroScene.vue'
 import TeacherScene from './components/scenes/TeacherScene.vue'
 import AuroraScene from './components/scenes/AuroraScene.vue'
+import InsightsScene from './components/scenes/InsightsScene.vue'
 import WorkflowScene from './components/scenes/WorkflowScene.vue'
 
-const scenes = { teacher: TeacherScene, aurora: AuroraScene }
+const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsScene }
 </script>
 
 <template>

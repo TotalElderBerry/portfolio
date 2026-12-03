@@ -64,7 +64,10 @@ export const featuredProjects = [
       'A digital platform connecting Sangguniang Kabataan councils and youth members through community events, announcements, and ways to participate.',
     focus: 'Youth engagement',
     stack: ['VueJS', 'Laravel'],
-    ai: [AI_TAGS.tools],
+    ai: [AI_TAGS.tools, AI_TAGS.product],
+    // DRAFT: Brian to confirm
+    aiNote: 'SKLoud generates AI insights for SK councils.',
+    scene: 'insights',
   },
   {
     name: 'Pagvote',

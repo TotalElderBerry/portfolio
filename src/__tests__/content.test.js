@@ -11,8 +11,13 @@ describe('content', () => {
   it('tags every project as built with AI tools', () => {
     for (const p of all()) expect(p.ai).toContain(AI_TAGS.tools)
   })
-  it('tags only NativeCamp and Aurora as AI in product', () => {
-    expect(all().filter(p => p.ai.includes(AI_TAGS.product)).map(p => p.name)).toEqual(['NativeCamp', 'Aurora'])
+  it('tags only NativeCamp, Aurora and SKLoud as AI in product', () => {
+    expect(all().filter(p => p.ai.includes(AI_TAGS.product)).map(p => p.name)).toEqual(['NativeCamp', 'Aurora', 'SKLoud'])
+  })
+  it('describes SKLoud AI insights for SK councils', () => {
+    const skloud = featuredProjects[2]
+    expect(skloud.aiNote).toContain('AI insights for SK councils')
+    expect(skloud.scene).toBe('insights')
   })
   it('mentions the OpenAI Realtime API on NativeCamp', () => {
     expect(featuredProjects[0].aiNote).toMatch(/OpenAI Realtime API/)

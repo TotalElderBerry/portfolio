@@ -30,14 +30,15 @@ describe('App', () => {
     expect(rows()[0].text()).toContain('Realtime')
   })
 
-  it('NativeCamp and Aurora rows show both tags; SKLoud shows only Built with AI tools', () => {
+  it('NativeCamp, Aurora and SKLoud rows show both tags; Pagvote shows only Built with AI tools', () => {
     expect(tags(row('NativeCamp'))).toEqual(['Built with AI tools', 'AI in product'])
     expect(tags(row('Aurora'))).toEqual(['Built with AI tools', 'AI in product'])
-    expect(tags(row('SKLoud'))).toEqual(['Built with AI tools'])
+    expect(tags(row('SKLoud'))).toEqual(['Built with AI tools', 'AI in product'])
+    expect(tags(row('Pagvote'))).toEqual(['Built with AI tools'])
   })
 
   it('keeps project screenshots alongside scenes', () => {
-    for (const name of ['NativeCamp', 'Aurora']) {
+    for (const name of ['NativeCamp', 'Aurora', 'SKLoud']) {
       expect(row(name).find('.scene svg').exists()).toBe(true)
       expect(row(name).find('img.project-preview').exists()).toBe(true)
     }

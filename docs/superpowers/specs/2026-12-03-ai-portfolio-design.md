@@ -67,11 +67,12 @@ Order: Header → **Hero** → **How I build with AI** → **Featured work** (Na
 | How I build with AI | Terminal beside the pair. Buddy's bubble suggests the next command; the programmer "approves" and it appears: `/devkit:branch` → `/devkit:commit` → `/devkit:pr`. Loops while in view. | Short workflow steps (plan → build with Claude Code / Codex → review → test → PR), stating the kits are the team's. |
 | NativeCamp (featured, first) | Programmer in a headset; **the buddy is the AI teacher**, talking with a live voice waveform. | What the AI teachers do and that they use the OpenAI Realtime API. Tag: *AI in product*. |
 | Aurora | Programmer reading two reports; buddy hands over a "✦ Suggested" report. | AI reads council reports and suggests reports. Tag: *AI in product*. |
-| SKLoud, Pagvote | No scene, just a scroll reveal. | Current copy. Tag: *Built with AI tools*. |
+| SKLoud | Programmer typing; buddy pops up an "✦ Insight" card whose chart bars grow. | SKLoud generates AI insights for SK councils. Tags: *Built with AI tools*, *AI in product*. |
+| Pagvote | No scene, just a scroll reveal. | Current copy. Tag: *Built with AI tools*. |
 
 - **Layout (Claude's call):** the page stays `max-w-3xl`. The featured section drops the current uneven two-column grid. It becomes a stack of full-width rows, so a ~240px scene fits beside ~420px of text on `md`+ and sits above the text on mobile. On NativeCamp and Aurora, the scene takes the place of the screenshot. SKLoud keeps its screenshot. The hero and How-I-build sections use the same scene-beside-text pattern.
 - Projects can carry **more than one tag** (the `ai` field is a list). That's Claude's call.
-- Tags: **every** project, featured and "Other company work" alike, gets **Built with AI tools**. NativeCamp and Aurora also get **AI in product**.
+- Tags: **every** project, featured and "Other company work" alike, gets **Built with AI tools**. NativeCamp, Aurora and SKLoud also get **AI in product**.
 - Every section heading and card fades and slides up subtly (~12px, ~400ms) the first time it enters view.
 - **Reduced motion:** every scene shows a static final frame (the pair standing together, the terminal fully typed). No loops, no reveals.
 - **Performance:** scenes pause their loops when out of view (toggle `animation-play-state` from the observer).
