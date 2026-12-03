@@ -119,6 +119,25 @@ a {
   display: block;
 }
 
+.project-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.project-title {
+  color: var(--heading);
+  line-height: 1.15;
+}
+
+.project-title .external-link-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+}
+
 /* Screenshot in a browser window; scene rows get the characters' card over its corner. */
 .project-visual {
   position: relative;

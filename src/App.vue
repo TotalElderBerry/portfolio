@@ -84,7 +84,17 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
 
         <div class="grid gap-4">
           <Reveal v-for="(project, index) in featuredProjects" :key="project.name" as="div" :delay="index * 60">
-            <article class="project-item grid gap-6 border border-slate-200 bg-white p-5 sm:p-6">
+            <article class="project-item grid gap-5 border border-slate-200 bg-white p-5 sm:p-6">
+              <header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div class="min-w-0">
+                  <p class="project-eyebrow mb-1">{{ project.focus }}</p>
+                  <h3 class="project-title text-2xl font-semibold tracking-tight sm:text-3xl">
+                    <a :href="project.url" target="_blank" rel="noreferrer" :aria-label="`${project.name} website (opens in a new tab)`" class="project-link">{{ project.name }} <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
+                  </h3>
+                  <p v-if="project.employer" class="mt-1 text-xs leading-5 text-slate-500">{{ project.employer }}</p>
+                </div>
+                <AiTags class="shrink-0" :tags="project.ai" />
+              </header>
               <div v-if="project.image" class="project-visual" :class="{ 'project-visual--scene': project.scene }">
                 <a :href="project.url" target="_blank" rel="noreferrer" class="browser-frame" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
                   <span class="browser-frame__bar" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -98,14 +108,8 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
                 <component :is="scenes[project.scene]" />
               </div>
               <div class="min-w-0">
-                <p class="mb-2 text-sm font-medium text-slate-500">{{ project.focus }}</p>
-                <h3 class="mb-1 text-xl font-semibold tracking-tight text-slate-900">
-                  <a :href="project.url" target="_blank" rel="noreferrer" :aria-label="`${project.name} website (opens in a new tab)`" class="project-link">{{ project.name }} <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
-                </h3>
-                <p v-if="project.employer" class="mb-3 text-xs leading-5 text-slate-500">{{ project.employer }}</p>
-                <p class="mt-3 text-sm leading-6 text-slate-600">{{ project.description }}</p>
+                <p class="text-sm leading-6 text-slate-600">{{ project.description }}</p>
                 <p v-if="project.aiNote" class="mt-2 text-sm leading-6 text-slate-600">{{ project.aiNote }}</p>
-                <AiTags class="mt-3" :tags="project.ai" />
                 <p class="mt-3 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ project.stack.join(' · ') }}</p>
               </div>
             </article>
