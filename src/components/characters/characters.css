@@ -1,0 +1,42 @@
+/* Shared by ProgrammerCharacter and RobotBuddy. All classes are chr- prefixed. */
+@keyframes chr-blink { 0%,92%,100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+@keyframes chr-type { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+@keyframes chr-type2 { 0%,100% { transform: translateY(-3px) } 50% { transform: translateY(0) } }
+@keyframes chr-line { 0% { transform: scaleX(0) } 40%,100% { transform: scaleX(1) } }
+@keyframes chr-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-2px) } }
+@keyframes chr-talk { 0%,100% { transform: scaleY(.4) } 50% { transform: scaleY(1) } }
+@keyframes chr-read { 0%,100% { transform: translateX(-3px) } 50% { transform: translateX(3px) } }
+@keyframes chr-wave { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-24deg) } 60% { transform: rotate(14deg) } 85% { transform: rotate(-12deg) } }
+@keyframes chr-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+@keyframes chr-glow { 0%,100% { opacity: .25 } 50% { opacity: .6 } }
+@keyframes chr-pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.25) } }
+@keyframes chr-bubble { 0%,35% { opacity: 0; transform: scale(.6) } 45%,85% { opacity: 1; transform: scale(1) } 100% { opacity: 0 } }
+@keyframes chr-handoff { 0%,20% { transform: translateX(0); opacity: 0 } 40%,100% { transform: translateX(8px); opacity: 1 } }
+
+.chr-s { stroke: #242930; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.chr-eye { transform-box: fill-box; transform-origin: center; animation: chr-blink 4s infinite; }
+.chr-eye--read { animation: chr-blink 4s infinite, chr-read 2s ease-in-out infinite; }
+.chr-hand-l { animation: chr-type .32s infinite; }
+.chr-hand-r { animation: chr-type2 .32s infinite; }
+.chr-codeline { transform-box: fill-box; transform-origin: left; animation: chr-line 3s infinite; }
+.chr-d2 { animation-delay: .5s; }
+.chr-d3 { animation-delay: 1s; }
+.chr-head { animation: chr-bob 2.4s ease-in-out infinite; }
+.chr-mouth { transform-box: fill-box; transform-origin: center; animation: chr-talk .35s infinite; }
+/* one raised-hand wave of ~1.2s, then rest */
+.chr-wave-arm { transform-box: fill-box; transform-origin: bottom left; animation: chr-wave 1.2s ease-in-out 1 both; }
+
+.chr-float { animation: chr-float 3s ease-in-out infinite; }
+.chr-glow { animation: chr-glow 2s ease-in-out infinite; }
+.chr-robot-eye { transform-box: fill-box; transform-origin: center; animation: chr-blink 4s infinite; }
+.buddy--talk .chr-robot-eye { animation: chr-pulse .6s ease-in-out infinite; }
+.chr-bubble { transform-box: fill-box; transform-origin: bottom left; animation: chr-bubble 4s infinite; }
+.chr-robot-arm { transform-box: fill-box; transform-origin: bottom left; animation: chr-wave 1.2s ease-in-out 1 both; }
+.chr-handoff { animation: chr-handoff 2s ease-in-out infinite alternate; }
+
+.is-static, .is-static * { animation: none !important; }
+.scene--paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .programmer, .programmer *, .buddy, .buddy * { animation: none !important; }
+}
