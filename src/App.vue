@@ -1,5 +1,13 @@
 <script setup>
-import { experience, featuredProjects, otherCompanyWork, skillGroups } from './content.js'
+import { experience, featuredProjects, hero, otherCompanyWork, skillGroups, workflow } from './content.js'
+import AiTags from './components/AiTags.vue'
+import Reveal from './components/Reveal.vue'
+import HeroScene from './components/scenes/HeroScene.vue'
+import TeacherScene from './components/scenes/TeacherScene.vue'
+import AuroraScene from './components/scenes/AuroraScene.vue'
+import WorkflowScene from './components/scenes/WorkflowScene.vue'
+
+const scenes = { teacher: TeacherScene, aurora: AuroraScene }
 </script>
 
 <template>
@@ -9,9 +17,10 @@ import { experience, featuredProjects, otherCompanyWork, skillGroups } from './c
     <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-5 sm:px-8">
       <a class="wordmark font-semibold tracking-tight" href="#top">Brian Lisondra<span class="accent-dot">.</span></a>
       <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-600 sm:gap-x-4">
+        <a href="#work-with-ai">Work with AI</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#contributions">Company Contributions</a>
+        <a href="#other-work">Other Work</a>
         <a href="#experience">Experience</a>
         <a href="https://github.com/TotalElderBerry" target="_blank" rel="noreferrer" aria-label="GitHub profile (opens in a new tab)">GitHub <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
       </nav>
@@ -20,54 +29,89 @@ import { experience, featuredProjects, otherCompanyWork, skillGroups } from './c
 
   <main id="main-content">
     <section id="top" class="hero-band bg-white">
-      <div class="hero-section mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
-        <div>
-          <h1 class="hero-title max-w-[21ch] text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-            Building useful products, from interface to API.
-          </h1>
+      <div class="hero-section mx-auto grid max-w-3xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1fr_240px] lg:py-28">
+        <div class="order-first flex justify-center md:order-none md:justify-end">
+          <HeroScene />
         </div>
-        <div class="mt-7 max-w-2xl">
-          <p class="text-lg leading-7 text-slate-600 sm:text-xl sm:leading-8">
-            I’m Brian Keith G. Lisondra, a full stack developer who brings AI into the development process—from requirements and planning to coding and debugging—with testing and peer review in the loop.
-          </p>
-          <p class="mt-5 text-sm font-semibold text-slate-700">Vue · Laravel · CakePHP · Spring Boot · AWS</p>
-          <a class="inline-flex border-b border-slate-700 pb-1 pt-6 text-sm font-semibold text-slate-800" href="#projects">
-            Explore selected projects
-          </a>
+        <div class="md:-order-1">
+          <h1 class="hero-title max-w-[21ch] text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-5xl">
+            {{ hero.headline }}
+          </h1>
+          <div class="mt-7 max-w-2xl">
+            <p class="text-lg leading-7 text-slate-600 sm:text-xl sm:leading-8">{{ hero.intro }}</p>
+            <p class="mt-5 text-sm font-semibold text-slate-700">{{ hero.stackLine }}</p>
+            <a class="inline-flex border-b border-slate-700 pb-1 pt-6 text-sm font-semibold text-slate-800" href="#projects">
+              Explore selected projects
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work-with-ai" class="section-band border-t border-slate-200 bg-white/60">
+      <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+        <Reveal class="section-heading mb-10">
+          <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">How I build with AI</h2>
+          <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600">{{ workflow.intro }}</p>
+        </Reveal>
+        <div class="grid items-center gap-8 md:grid-cols-[1fr_240px]">
+          <Reveal as="ol" class="divide-y divide-slate-200 border-y border-slate-200">
+            <li v-for="(step, i) in workflow.steps" :key="step.title" class="grid grid-cols-[2rem_1fr] gap-3 py-4">
+              <span class="text-sm font-semibold text-slate-500">{{ i + 1 }}</span>
+              <div>
+                <h3 class="font-semibold tracking-tight text-slate-900">{{ step.title }}</h3>
+                <p class="mt-1 text-sm leading-6 text-slate-600">{{ step.detail }}</p>
+              </div>
+            </li>
+          </Reveal>
+          <div class="scene-cell order-first md:order-none">
+            <WorkflowScene :commands="workflow.commands" />
+          </div>
         </div>
       </div>
     </section>
 
     <section id="projects" class="section-band border-y border-slate-200 bg-white/60">
       <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-        <div class="section-heading mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal class="section-heading mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Products I helped shape and build</h2>
           </div>
-          <p class="max-w-md text-sm leading-6 text-slate-600">Three community-focused products used widely in the Philippines.</p>
-        </div>
+          <!-- DRAFT: Brian to confirm -->
+          <p class="max-w-md text-sm leading-6 text-slate-600">Products used widely in the Philippines, some with AI built into the experience.</p>
+        </Reveal>
 
-        <div class="grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
-          <article v-for="(project, index) in featuredProjects" :key="project.name" class="project-item flex min-h-56 flex-col border border-slate-200 bg-white p-5 sm:p-6" :class="{ 'md:row-span-2': index === 0 }">
-            <a v-if="project.image" :href="project.url" target="_blank" rel="noreferrer" class="mb-5 block" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
-              <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/9] w-full object-cover object-top" loading="lazy" decoding="async">
-            </a>
-            <p class="mb-2 text-sm font-medium text-slate-500">{{ project.focus }}</p>
-            <h3 class="mb-3 text-xl font-semibold tracking-tight text-slate-900">
-              <a :href="project.url" target="_blank" rel="noreferrer" :aria-label="`${project.name} website (opens in a new tab)`" class="project-link">{{ project.name }} <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
-            </h3>
-            <p class="mt-auto text-sm leading-6 text-slate-600">{{ project.description }}</p>
-            <p class="mt-3 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ project.stack.join(' · ') }}</p>
-          </article>
+        <div class="grid gap-4">
+          <Reveal v-for="(project, index) in featuredProjects" :key="project.name" as="div" :delay="index * 60">
+            <article class="project-item grid gap-6 border border-slate-200 bg-white p-5 sm:p-6" :class="{ 'md:grid-cols-[240px_1fr]': project.scene || project.image }">
+              <div v-if="project.scene" class="scene-cell">
+                <component :is="scenes[project.scene]" />
+              </div>
+              <a v-else-if="project.image" :href="project.url" target="_blank" rel="noreferrer" class="block self-start" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
+                <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/9] w-full object-cover object-top" loading="lazy" decoding="async">
+              </a>
+              <div class="min-w-0">
+                <p class="mb-2 text-sm font-medium text-slate-500">{{ project.focus }}</p>
+                <h3 class="mb-1 text-xl font-semibold tracking-tight text-slate-900">
+                  <a :href="project.url" target="_blank" rel="noreferrer" :aria-label="`${project.name} website (opens in a new tab)`" class="project-link">{{ project.name }} <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
+                </h3>
+                <p v-if="project.employer" class="mb-3 text-xs leading-5 text-slate-500">{{ project.employer }}</p>
+                <p class="mt-3 text-sm leading-6 text-slate-600">{{ project.description }}</p>
+                <p v-if="project.aiNote" class="mt-2 text-sm leading-6 text-slate-600">{{ project.aiNote }}</p>
+                <AiTags class="mt-3" :tags="project.ai" />
+                <p class="mt-3 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ project.stack.join(' · ') }}</p>
+              </div>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>
 
     <section id="skills" class="bg-white">
       <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-        <div class="section-heading mb-10">
+        <Reveal class="section-heading mb-10">
           <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Tools for the whole stack</h2>
-        </div>
+        </Reveal>
         <div class="divide-y divide-slate-200 border-y border-slate-200">
           <div v-for="group in skillGroups" :key="group.name" class="skill-row grid gap-3 py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
             <h3 class="text-sm font-semibold">{{ group.name }}</h3>
@@ -82,48 +126,34 @@ import { experience, featuredProjects, otherCompanyWork, skillGroups } from './c
       </div>
     </section>
 
-    <section id="contributions" class="border-y border-slate-200 bg-white/60">
+    <section id="other-work" class="border-y border-slate-200 bg-white/60">
       <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-        <div class="section-heading mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal class="section-heading mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Work across different products</h2>
+            <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Other company work</h2>
           </div>
           <p class="max-w-md text-sm leading-6 text-slate-600">Sites I contributed to through my company roles.</p>
-        </div>
+        </Reveal>
         <div class="divide-y divide-slate-200 border-y border-slate-200">
-          <article v-for="item in otherCompanyWork" :key="item.name" class="contribution-row grid gap-2 py-5 sm:items-start sm:gap-6" :class="item.image ? 'sm:grid-cols-[240px_1fr]' : 'sm:grid-cols-[1fr_220px_1.4fr]'">
-            <a v-if="item.image" :href="item.url" target="_blank" rel="noreferrer" class="contribution-preview block" :aria-label="`${item.name} homepage screenshot; open website (new tab)`">
-              <img :src="item.image" :alt="item.imageAlt" class="aspect-[16/9] w-full border border-slate-200 object-cover object-top" loading="lazy" decoding="async">
-            </a>
-            <template v-if="item.image">
-              <div>
-                <h3 class="font-semibold tracking-tight">
-                  <a :href="item.url" target="_blank" rel="noreferrer" :aria-label="`${item.name} website (opens in a new tab)`" class="project-link">{{ item.name }} <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
-                </h3>
-                <p class="mt-1 text-xs leading-5 text-slate-500">{{ item.employer }}</p>
-                <p class="mt-3 text-sm leading-6 text-slate-600">{{ item.description }}</p>
-                <p class="mt-2 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ item.stack.join(' · ') }}</p>
-              </div>
-            </template>
-            <template v-else>
-              <h3 class="font-semibold tracking-tight">
-                <a :href="item.url" target="_blank" rel="noreferrer" :aria-label="`${item.name} website (opens in a new tab)`" class="project-link">{{ item.name }} <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
-              </h3>
-              <p class="text-xs leading-5 text-slate-500">{{ item.employer }}</p>
-              <div>
-                <p class="text-sm leading-6 text-slate-600">{{ item.description }}</p>
-                <p class="mt-2 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ item.stack.join(' · ') }}</p>
-              </div>
-            </template>
+          <article v-for="item in otherCompanyWork" :key="item.name" class="contribution-row grid gap-2 py-5 sm:grid-cols-[1fr_220px_1.4fr] sm:items-start sm:gap-6">
+            <h3 class="font-semibold tracking-tight">
+              <a :href="item.url" target="_blank" rel="noreferrer" :aria-label="`${item.name} website (opens in a new tab)`" class="project-link">{{ item.name }} <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
+            </h3>
+            <p class="text-xs leading-5 text-slate-500">{{ item.employer }}</p>
+            <div>
+              <p class="text-sm leading-6 text-slate-600">{{ item.description }}</p>
+              <AiTags class="mt-2" :tags="item.ai" />
+              <p class="mt-2 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ item.stack.join(' · ') }}</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <section id="experience" class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-      <div class="section-heading mb-10">
+      <Reveal class="section-heading mb-10">
         <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">A compact work history</h2>
-      </div>
+      </Reveal>
       <ol class="divide-y divide-slate-200 border-y border-slate-200">
         <li v-for="item in experience" :key="item.employer" class="experience-row grid gap-2 py-5 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-6">
           <p class="text-sm font-medium text-slate-500">{{ item.dates }}</p>

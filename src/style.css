@@ -167,3 +167,33 @@ a {
     transform: none;
   }
 }
+
+.ai-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-tags li {
+  border: 1px solid var(--line);
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.ai-tags .ai-tag--product {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.scene-cell {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
