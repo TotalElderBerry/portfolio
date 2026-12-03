@@ -1,5 +1,5 @@
 <script setup>
-import { companyContributions, experience, selectedProjects, skillGroups } from './content.js'
+import { experience, featuredProjects, otherCompanyWork, skillGroups } from './content.js'
 </script>
 
 <template>
@@ -48,7 +48,7 @@ import { companyContributions, experience, selectedProjects, skillGroups } from 
         </div>
 
         <div class="grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
-          <article v-for="(project, index) in selectedProjects" :key="project.name" class="project-item flex min-h-56 flex-col border border-slate-200 bg-white p-5 sm:p-6" :class="{ 'md:row-span-2': index === 0 }">
+          <article v-for="(project, index) in featuredProjects" :key="project.name" class="project-item flex min-h-56 flex-col border border-slate-200 bg-white p-5 sm:p-6" :class="{ 'md:row-span-2': index === 0 }">
             <a v-if="project.image" :href="project.url" target="_blank" rel="noreferrer" class="mb-5 block" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
               <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/9] w-full object-cover object-top" loading="lazy" decoding="async">
             </a>
@@ -91,7 +91,7 @@ import { companyContributions, experience, selectedProjects, skillGroups } from 
           <p class="max-w-md text-sm leading-6 text-slate-600">Sites I contributed to through my company roles.</p>
         </div>
         <div class="divide-y divide-slate-200 border-y border-slate-200">
-          <article v-for="item in companyContributions" :key="item.name" class="contribution-row grid gap-2 py-5 sm:items-start sm:gap-6" :class="item.image ? 'sm:grid-cols-[240px_1fr]' : 'sm:grid-cols-[1fr_220px_1.4fr]'">
+          <article v-for="item in otherCompanyWork" :key="item.name" class="contribution-row grid gap-2 py-5 sm:items-start sm:gap-6" :class="item.image ? 'sm:grid-cols-[240px_1fr]' : 'sm:grid-cols-[1fr_220px_1.4fr]'">
             <a v-if="item.image" :href="item.url" target="_blank" rel="noreferrer" class="contribution-preview block" :aria-label="`${item.name} homepage screenshot; open website (new tab)`">
               <img :src="item.image" :alt="item.imageAlt" class="aspect-[16/9] w-full border border-slate-200 object-cover object-top" loading="lazy" decoding="async">
             </a>

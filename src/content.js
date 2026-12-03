@@ -1,4 +1,58 @@
-export const selectedProjects = [
+export const AI_TAGS = { tools: 'Built with AI tools', product: 'AI in product' }
+
+export const hero = {
+  // DRAFT: Brian to confirm
+  headline: 'Full-stack developer who builds with AI, and builds AI into products.',
+  // DRAFT: Brian to confirm
+  intro:
+    "I'm Brian Keith G. Lisondra. I ship web products end to end with Claude Code and Codex in my workflow, with planning, review and tests in the loop, and I integrate AI features like real-time voice teachers into the products themselves.",
+  // DRAFT: Brian to confirm
+  stackLine: 'Vue · Laravel · Rust · Claude Code · OpenAI Codex',
+}
+
+export const workflow = {
+  // DRAFT: Brian to confirm
+  intro:
+    "Day to day I build with Claude Code and OpenAI Codex, using SKLoud's workflow kits to keep every change planned, reviewed and tested.",
+  // DRAFT: Brian to confirm
+  steps: [
+    { title: 'Plan', detail: 'Break the change into small, testable steps before writing code.' },
+    { title: 'Build with Claude Code / Codex', detail: 'Pair with AI coding tools to implement each step.' },
+    { title: 'Review', detail: 'Read every diff and review it before it moves on.' },
+    { title: 'Test & PR', detail: 'Run the tests, then open a pull request for peer review.' },
+  ],
+  commands: ['/devkit:branch', '/devkit:commit', '/devkit:pr'],
+}
+
+export const featuredProjects = [
+  {
+    name: 'NativeCamp',
+    employer: 'Forty Degrees Celsius Inc.',
+    url: 'https://nativecamp.net/',
+    image: '/images/nativecamp-home.jpg',
+    imageAlt: 'NativeCamp English homepage describing its online lesson service',
+    description:
+      'An online English conversation service with lessons available on demand.',
+    focus: 'Online lessons',
+    stack: ['CakePHP', 'Angular', 'Vue'],
+    ai: [AI_TAGS.tools, AI_TAGS.product],
+    // DRAFT: Brian to confirm
+    aiNote:
+      'Voice AI teachers that hold live English conversation lessons, built on the OpenAI Realtime API.',
+    scene: 'teacher',
+  },
+  {
+    name: 'Aurora',
+    url: 'https://aurora.skloud.app/',
+    description:
+      'AI-assisted council planning with verifiable financial records and clearer public transparency.',
+    focus: 'Council planning',
+    stack: ['VueJS', 'Rust'],
+    ai: [AI_TAGS.tools, AI_TAGS.product],
+    // DRAFT: Brian to confirm
+    aiNote: 'Aurora uses AI that reads council reports and suggests reports.',
+    scene: 'aurora',
+  },
   {
     name: 'SKLoud',
     url: 'https://skloud.app/',
@@ -8,14 +62,7 @@ export const selectedProjects = [
       'A digital platform connecting Sangguniang Kabataan councils and youth members through community events, announcements, and ways to participate.',
     focus: 'Youth engagement',
     stack: ['VueJS', 'Laravel'],
-  },
-  {
-    name: 'Aurora',
-    url: 'https://aurora.skloud.app/',
-    description:
-      'AI-assisted council planning with verifiable financial records and clearer public transparency.',
-    focus: 'Council planning',
-    stack: ['VueJS', 'Rust'],
+    ai: [AI_TAGS.tools],
   },
   {
     name: 'Pagvote',
@@ -24,20 +71,11 @@ export const selectedProjects = [
       'A pageant voting platform for discovering events, buying votes, and following results.',
     focus: 'Pageant voting',
     stack: ['VueJS', 'Rust'],
+    ai: [AI_TAGS.tools],
   },
 ]
 
-export const companyContributions = [
-  {
-    name: 'NativeCamp',
-    employer: 'Forty Degrees Celsius Inc.',
-    url: 'https://nativecamp.net/',
-    image: '/images/nativecamp-home.jpg',
-    imageAlt: 'NativeCamp English homepage describing its online lesson service',
-    description:
-      'An online English conversation service with lessons available on demand.',
-    stack: ['CakePHP', 'Angular', 'Vue'],
-  },
+export const otherCompanyWork = [
   {
     name: 'Sticker Japan',
     employer: 'Glophics Web Design & Advertising Inc.',
@@ -45,6 +83,7 @@ export const companyContributions = [
     description:
       'An online shop for custom stickers, labels, business cards, badges, and magnets.',
     stack: ['VueJS', 'Laravel'],
+    ai: [AI_TAGS.tools],
   },
   {
     name: 'OzStickerPrinting',
@@ -53,6 +92,7 @@ export const companyContributions = [
     description:
       'An Australian online shop for custom stickers and product labels.',
     stack: ['VueJS', 'Laravel'],
+    ai: [AI_TAGS.tools],
   },
   {
     name: 'StickerDot',
@@ -61,6 +101,7 @@ export const companyContributions = [
     description:
       'A New Zealand online shop for custom stickers and other printed products.',
     stack: ['VueJS', 'Laravel'],
+    ai: [AI_TAGS.tools],
   },
 ]
 
@@ -89,9 +130,6 @@ export const skillGroups = [
     skills: [
       { name: 'Claude', logos: ['anthropic'] },
       { name: 'OpenAI Codex', logos: ['openai'] },
-      { name: 'Planning', logos: [] },
-      { name: 'Code analysis', logos: [] },
-      { name: 'Debugging', logos: [] },
     ],
   },
   {
