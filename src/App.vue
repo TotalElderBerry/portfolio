@@ -37,6 +37,7 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
           <HeroScene />
         </div>
         <div class="md:-order-1">
+          <p class="hero-badge mb-5"><strong>{{ hero.experience.years }}</strong> {{ hero.experience.label }}</p>
           <h1 class="hero-title max-w-[21ch] text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-5xl">
             {{ hero.headline }}
           </h1>

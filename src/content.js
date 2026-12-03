@@ -1,6 +1,7 @@
 export const AI_TAGS = { tools: 'Built with AI tools', product: 'AI in product' }
 
 export const hero = {
+  experience: { years: '3 years', label: 'of full-stack web development' },
   // DRAFT: Brian to confirm
   headline: 'Full-stack developer who builds with AI, and builds AI into products.',
   // DRAFT: Brian to confirm
