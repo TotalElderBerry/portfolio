@@ -1,0 +1,19 @@
+/* Scene-only styles. All classes are scn- prefixed. */
+@keyframes scn-cmd { 0%,8% { opacity: 0 } 18%,92% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes scn-bar { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
+@keyframes scn-card { 0%,25% { opacity: 0; transform: translateY(6px) } 45%,90% { opacity: 1; transform: translateY(0) } 100% { opacity: 0 } }
+
+.scn-cmd { animation: scn-cmd 4s infinite both; animation-delay: calc(var(--i, 0) * .8s); }
+.scn-bar { transform-box: fill-box; transform-origin: center; animation: scn-bar .8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .1s); }
+.scn-card { animation: scn-card 4s infinite both; }
+
+/* final frame: everything visible, nothing moving */
+.scene--static .scn-cmd,
+.scene--static .scn-card { animation: none !important; opacity: 1; transform: none; }
+.scene--static .scn-bar { animation: none !important; transform: scaleY(.7); }
+.scene--static * { animation: none !important; }
+.scene--paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .scn-cmd, .scn-card { animation: none !important; opacity: 1; transform: none; }
+  .scn-bar { animation: none !important; }
+}
