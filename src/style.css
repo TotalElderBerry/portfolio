@@ -116,7 +116,62 @@ a {
 }
 
 .project-preview {
+  display: block;
+}
+
+/* Screenshot in a browser window; scene rows get the characters' card over its corner. */
+.project-visual {
+  position: relative;
+}
+
+.project-visual--scene {
+  padding-bottom: 2.5rem;
+}
+
+.browser-frame {
+  display: block;
+  overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(36 41 48 / 0.08);
+}
+
+.project-visual--scene .browser-frame {
+  margin-left: 22%;
+}
+
+.browser-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 8px;
+  background: #eef1f4;
+}
+
+.browser-frame__bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c5ced7;
+}
+
+.scene-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 42%;
+  max-width: 220px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgb(36 41 48 / 0.14);
+}
+
+.scene-badge svg {
+  max-width: none;
 }
 
 .tech-logo {

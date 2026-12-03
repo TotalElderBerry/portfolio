@@ -83,14 +83,18 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene }
 
         <div class="grid gap-4">
           <Reveal v-for="(project, index) in featuredProjects" :key="project.name" as="div" :delay="index * 60">
-            <article class="project-item grid gap-6 border border-slate-200 bg-white p-5 sm:p-6" :class="{ 'md:grid-cols-[240px_1fr]': project.scene || project.image }">
-              <div v-if="project.scene || project.image" class="grid content-start gap-4">
-                <div v-if="project.scene" class="scene-cell">
+            <article class="project-item grid gap-6 border border-slate-200 bg-white p-5 sm:p-6">
+              <div v-if="project.image" class="project-visual" :class="{ 'project-visual--scene': project.scene }">
+                <a :href="project.url" target="_blank" rel="noreferrer" class="browser-frame" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
+                  <span class="browser-frame__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/10] w-full object-cover object-top" loading="lazy" decoding="async">
+                </a>
+                <div v-if="project.scene" class="scene-badge">
                   <component :is="scenes[project.scene]" />
                 </div>
-                <a v-if="project.image" :href="project.url" target="_blank" rel="noreferrer" class="block" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
-                  <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/9] w-full object-cover object-top" loading="lazy" decoding="async">
-                </a>
+              </div>
+              <div v-else-if="project.scene" class="scene-cell">
+                <component :is="scenes[project.scene]" />
               </div>
               <div class="min-w-0">
                 <p class="mb-2 text-sm font-medium text-slate-500">{{ project.focus }}</p>
