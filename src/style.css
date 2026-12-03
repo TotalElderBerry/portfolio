@@ -272,6 +272,60 @@ a {
   min-width: 0;
 }
 
+/* Background: faint dot grid with a few drifting AI sparkles. */
+.has-decor {
+  position: relative;
+  overflow: hidden;
+}
+
+.has-decor > :not(.bg-decor) {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The grid sits on its own layer so its fade mask doesn't hide the sparkles. */
+.bg-decor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#c5ced7 1px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+.bg-decor--hero::before {
+  mask-image: radial-gradient(ellipse 65% 85% at 72% 45%, #000 25%, transparent 75%);
+}
+
+.bg-decor--section::before {
+  opacity: 0.7;
+  mask-image: radial-gradient(ellipse 40% 60% at 95% 10%, #000 20%, transparent 70%);
+}
+
+.bg-decor__spark {
+  position: absolute;
+  line-height: 1;
+  animation: bg-decor-drift 9s ease-in-out infinite;
+}
+
+.bg-decor__spark--amber { color: #e8c48a; }
+.bg-decor__spark--mint { color: #9fd0a8; }
+.bg-decor__spark--blue { color: #a8c3e0; }
+
+@keyframes bg-decor-drift {
+  0%, 100% { transform: translateY(0) rotate(0); opacity: 0.5; }
+  50% { transform: translateY(-12px) rotate(20deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-decor__spark { animation: none; opacity: 0.8; }
+}
+
 @media print {
   .reveal--armed { opacity: 1 !important; transform: none !important; }
 }

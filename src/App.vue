@@ -1,5 +1,6 @@
 <script setup>
 import { experience, featuredProjects, hero, otherCompanyWork, skillGroups, workflow } from './content.js'
+import BackgroundDecor from './components/BackgroundDecor.vue'
 import AiTags from './components/AiTags.vue'
 import Reveal from './components/Reveal.vue'
 import HeroScene from './components/scenes/HeroScene.vue'
@@ -29,7 +30,8 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero-band bg-white">
+    <section id="top" class="hero-band has-decor bg-white">
+      <BackgroundDecor variant="hero" />
       <div class="hero-section mx-auto grid max-w-3xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1fr_240px] lg:py-28">
         <div class="order-first flex justify-center md:order-none md:justify-end">
           <HeroScene />
@@ -49,7 +51,8 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
       </div>
     </section>
 
-    <section id="work-with-ai" class="section-band border-t border-slate-200 bg-white/60">
+    <section id="work-with-ai" class="section-band has-decor border-t border-slate-200 bg-white/60">
+      <BackgroundDecor variant="section" />
       <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
         <Reveal class="section-heading mb-10">
           <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">How I build with AI</h2>
@@ -72,7 +75,8 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
       </div>
     </section>
 
-    <section id="projects" class="section-band border-y border-slate-200 bg-white/60">
+    <section id="projects" class="section-band has-decor border-y border-slate-200 bg-white/60">
+      <BackgroundDecor variant="section" />
       <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
         <Reveal class="section-heading mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
