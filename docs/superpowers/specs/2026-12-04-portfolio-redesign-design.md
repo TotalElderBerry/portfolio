@@ -28,7 +28,7 @@ Reference he supplied: an AI-assistant start screen. It has a blue orb, a "Hi, t
 
 - **A free-text input.** Visitors must never be able to type. No `<input>` or `<textarea>`, and no contenteditable in the chat.
 - **AI-slop visuals:** purple gradients, glassmorphism, gradient text, glowing orbs, ✦ sparkle confetti, dot-grid backgrounds or emoji-heavy UI. The one 👋 in the greeting is the only emoji.
-- **Invented facts:** metrics, testimonials or claims Brian hasn't confirmed. All the earlier copy rules still hold: "SKLoud's workflow kits", no model names, Aurora's exact wording, no personal NativeCamp role claim.
+- **Invented facts:** metrics, testimonials or claims Brian hasn't confirmed. All the earlier copy rules still hold ("SKLoud's workflow kits", no model names, Aurora's exact wording), except that the NativeCamp role is now confirmed by the CV (see below). No personal data beyond name, email and portfolio URL may appear on the site or in the public CV.
 - **Motion that hurts reading:** nothing loops near body text, nothing animates on scroll beyond a one-time reveal, and every motion respects `prefers-reduced-motion`.
 
 ## Constraints
@@ -184,10 +184,21 @@ In order after the hero:
 ## Brian's answers (2026-12-04)
 
 - **Stats confirmed:** 3 years · 7 products (NativeCamp, Aurora, SKLoud, Pagvote and the three sticker shops) · 4 companies (Glophics, Forty Degrees Celsius, SKLoud, Azeus). They ship as final, not DRAFT.
-- **CV and contact:** no file or contact link yet. Ship the fallback:
-  - The "Download CV" chip stays, and its answer reads "Brian's CV is available on request. The quickest way to reach him is GitHub." with a GitHub link.
-  - "Hire me" links to GitHub.
-  - `chatScript` entries take an optional `links` array, so adding a CV file or email later is a content-only change.
+- **CV:** Brian supplied his CV (`~/Downloads/Lisondra__Brian_Keith.pdf`, 3 pages). It contains his home address, phone, birthdate and two references' personal emails and phones, so **the original is never committed or published**.
+  - The builder generates a **public CV PDF**, `public/brian-lisondra-cv.pdf`, from the CV's text. It drops the address, phone, age, birthdate, gender, status and the whole References section, and keeps name, portfolio URL, email, summary, education, achievements, certifications, work experience and skills.
+  - Generate it with macOS PDFKit/CoreText through a small Swift script kept outside the repo (or any no-new-dependency method).
+  - **Brian reviews the generated PDF before it ships.**
+  - The "cv" answer links "Download CV" → `/brian-lisondra-cv.pdf`.
+- **Contact:** use `lisondrabrian48@gmail.com` (from the CV, approved). "Hire me" answers with a `mailto:` link plus GitHub.
+
+## Facts from the CV that change copy
+
+- **Glophics ended October 2026.** `experience` becomes "Jan 2026 — Oct 2026". The "who" answer drops "currently at Glophics".
+- **Current status (Claude's call, Brian to confirm):** the profile card badge reads "Open to work" alongside "Full-stack developer", and the "who" answer ends "He's open to new full-stack roles." Brian may replace this with a new role.
+- **NativeCamp:** Brian personally *integrated the ChatGPT Realtime API* into the web application, which the CV confirms. Copy may now say it in first person or as "Brian integrated…". Use "OpenAI Realtime API", the product's current name, and still no model names. This lifts the earlier "no personal NativeCamp role claim" rule.
+- **"stack" answer:** Vue, React, JavaScript, HTML/CSS; Laravel, CakePHP, Node.js, Java Spring Boot, Rust; Flutter and Java for mobile; C; AWS. Languages: Cebuano, Tagalog, English, intermediate Japanese.
+- **"who" answer** may mention: BS Computer Science, University of Cebu (2024), Dean's Lister, AWS training by Accenture Technology Academy (May 2024), PhilNITS IT Passport passer (April 2024).
+- **Glophics:** "Vue frontend and Laravel backend work across six systems, with deployments on AWS" is usable in the "who" or "built" answers.
 
 ## Still open
 
