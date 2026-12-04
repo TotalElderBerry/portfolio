@@ -48,3 +48,23 @@
 .chr-robot-body { fill: #dfe8f7; }
 .chr-ink { fill: var(--ink); }
 .chr-line { fill: var(--line); }
+
+/* RobotAvatar (hero chat assistant) */
+@keyframes robot-avatar-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@keyframes robot-avatar-think { 0%,100% { opacity: .4 } 50% { opacity: 1 } }
+@keyframes robot-avatar-bounce { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+
+.chr-robot-screen { fill: #242930; }
+.robot-avatar { display: block; overflow: visible; }
+.robot-avatar__float, .robot-avatar__bounce { transform-box: fill-box; }
+.robot-avatar__float { animation: robot-avatar-float 3s ease-in-out infinite; }
+/* the generic blink would fight the thinking pulse, so avatar eyes opt out of it */
+.robot-avatar .robot-avatar__eye { animation: none; }
+.robot-avatar--thinking .robot-avatar__eye { animation: robot-avatar-think .6s ease-in-out infinite; }
+.robot-avatar--done .robot-avatar__bounce { animation: robot-avatar-bounce .4s ease-out 1; }
+
+.is-static .robot-avatar, .is-static.robot-avatar,
+.is-static .robot-avatar *, .is-static.robot-avatar * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .robot-avatar, .robot-avatar * { animation: none !important; }
+}
