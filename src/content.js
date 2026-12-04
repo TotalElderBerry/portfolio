@@ -3,6 +3,7 @@ export const AI_TAGS = { tools: 'Built with AI tools', product: 'AI in product' 
 export const profile = {
   name: 'Brian Lisondra',
   title: 'Full-stack developer',
+  // DRAFT: Brian to confirm
   status: 'Open to work',
   // DRAFT: Brian to confirm
   pitch: 'I ship web products end to end, building with AI and building AI into products.',
@@ -32,14 +33,14 @@ export const chatScript = [
     question: 'Who is Brian?',
     // DRAFT: Brian to confirm
     answer:
-      "Brian Keith G. Lisondra is a full-stack web developer with 3 years of experience. He works across Vue, Laravel and Rust, with Claude Code and Codex in his daily workflow, and has done Vue frontend and Laravel backend work across six systems with deployments on AWS. He studied Computer Science at the University of Cebu (2024) and was a Dean's Lister. He's open to new full-stack roles.",
+      "Brian Keith G. Lisondra is a full-stack web developer with 3 years of experience. He works across Vue, Laravel and Rust, with Claude Code and Codex in his daily workflow, and at Glophics he did Vue frontend and Laravel backend work across six systems, with deployments on AWS. He studied Computer Science at the University of Cebu (2024) and was a Dean's Lister. He's open to new full-stack roles.",
   },
   {
     id: 'built',
     question: 'What have you built?',
     // DRAFT: Brian to confirm
     answer:
-      'Products across four companies: NativeCamp AI teachers (voice AI), Aurora (council planning), SKLoud (AI insights for SK councils), Pagvote (pageant voting), and three online print shops for Glophics.',
+      'Products across four companies: NativeCamp AI teachers (voice AI), Aurora (council planning), SKLoud (AI insights for SK councils), Pagvote (pageant voting), and three online sticker shops for Glophics (Sticker Japan, OzStickerPrinting and StickerDot).',
     links: [{ label: 'See projects', href: '#projects' }],
   },
   {
