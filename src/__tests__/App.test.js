@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import App from '../App.vue'
+import { skillGroups } from '../content.js'
 
 const originalIO = window.IntersectionObserver
 let wrapper
@@ -103,5 +104,20 @@ describe('App', () => {
         if (m) expect(Number(m[1])).toBeLessThanOrEqual(320)
       }
     }
+  })
+
+  it('project rows with a visual use the two-column grid', () => {
+    const cls = (name) => row(name).find('.project-visual').element.parentElement.className
+    expect(cls('NativeCamp')).toContain('md:grid-cols-[55fr_45fr]')
+    expect(row('Pagvote').find('.project-visual').exists()).toBe(false)
+    expect(row('Pagvote').html()).not.toContain('md:grid-cols-[55fr_45fr]')
+  })
+
+  it('workflow scene renders larger', () => {
+    expect(wrapper.get('#work-with-ai .scene svg').classes()).toContain('max-w-[320px]')
+  })
+
+  it('skill rows reveal', () => {
+    expect(wrapper.findAll('#skills .reveal').length).toBeGreaterThanOrEqual(skillGroups.length)
   })
 })

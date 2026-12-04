@@ -39,7 +39,7 @@ const scrolled = useScrolled(24)
           <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">How I build with AI</h2>
           <p class="mt-4 max-w-[65ch] text-base leading-7 text-slate-600">{{ workflow.intro }}</p>
         </Reveal>
-        <div class="grid items-center gap-8 md:grid-cols-[1fr_240px]">
+        <div class="grid items-center gap-8 md:grid-cols-[1fr_320px]">
           <Reveal as="ol" class="divide-y divide-slate-200 border-y border-slate-200">
             <li v-for="(step, i) in workflow.steps" :key="step.title" class="grid grid-cols-[2rem_1fr] gap-3 py-4">
               <span class="text-sm font-semibold text-slate-500">{{ i + 1 }}</span>
@@ -79,22 +79,24 @@ const scrolled = useScrolled(24)
                 </div>
                 <AiTags class="shrink-0" :tags="project.ai" />
               </header>
-              <div v-if="project.image" class="project-visual" :class="{ 'project-visual--scene': project.scene }">
-                <a :href="project.url" target="_blank" rel="noreferrer" class="browser-frame" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
-                  <span class="browser-frame__bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/10] w-full object-cover object-top" loading="lazy" decoding="async">
-                </a>
-                <div v-if="project.scene" class="scene-badge">
+              <div class="grid gap-5" :class="project.image ? 'md:grid-cols-[55fr_45fr] md:items-start md:gap-8' : ''">
+                <div v-if="project.image" class="project-visual" :class="{ 'project-visual--scene': project.scene }">
+                  <a :href="project.url" target="_blank" rel="noreferrer" class="browser-frame" :aria-label="`${project.name} homepage screenshot; open website (new tab)`">
+                    <span class="browser-frame__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <img :src="project.image" :alt="project.imageAlt" class="project-preview aspect-[16/10] w-full object-cover object-top" loading="lazy" decoding="async">
+                  </a>
+                  <div v-if="project.scene" class="scene-badge">
+                    <component :is="scenes[project.scene]" />
+                  </div>
+                </div>
+                <div v-else-if="project.scene" class="scene-cell">
                   <component :is="scenes[project.scene]" />
                 </div>
-              </div>
-              <div v-else-if="project.scene" class="scene-cell">
-                <component :is="scenes[project.scene]" />
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm leading-6 text-slate-600">{{ project.description }}</p>
-                <p v-if="project.aiNote" class="mt-2 text-sm leading-6 text-slate-600">{{ project.aiNote }}</p>
-                <p class="mt-3 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ project.stack.join(' · ') }}</p>
+                <div class="min-w-0">
+                  <p class="text-sm leading-6 text-slate-600">{{ project.description }}</p>
+                  <p v-if="project.aiNote" class="mt-2 text-sm leading-6 text-slate-600">{{ project.aiNote }}</p>
+                  <p class="mt-3 text-xs leading-5 text-slate-500"><span class="font-semibold text-slate-700">Stack:</span> {{ project.stack.join(' · ') }}</p>
+                </div>
               </div>
             </article>
           </Reveal>
@@ -108,7 +110,7 @@ const scrolled = useScrolled(24)
           <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Tools for the whole stack</h2>
         </Reveal>
         <div class="divide-y divide-slate-200 border-y border-slate-200">
-          <div v-for="group in skillGroups" :key="group.name" class="skill-row grid gap-3 py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
+          <Reveal v-for="(group, index) in skillGroups" :key="group.name" :delay="index * 60" class="skill-row grid gap-3 py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
             <h3 class="text-sm font-semibold">{{ group.name }}</h3>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm leading-6 text-slate-600">
               <span v-for="skill in group.skills" :key="skill.name" class="inline-flex items-center gap-1.5">
@@ -116,7 +118,7 @@ const scrolled = useScrolled(24)
                 <span>{{ skill.name }}</span>
               </span>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

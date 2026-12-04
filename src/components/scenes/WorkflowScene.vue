@@ -11,7 +11,7 @@ const suggestion = (cmd) => `${cmd.split(':').pop()}?`
 </script>
 
 <template>
-  <SceneFrame v-slot="{ animated }">
+  <SceneFrame :size="320" v-slot="{ animated }">
     <!-- terminal -->
     <g transform="translate(6 6)">
       <rect class="chr-s" x="0" y="0" width="150" height="62" rx="6" fill="#242930" />

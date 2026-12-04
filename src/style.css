@@ -145,7 +145,35 @@ a {
 }
 
 .project-item {
-  transition: border-color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.scene-badge {
+  transition: transform 200ms ease;
+}
+
+.project-item .buddy {
+  transition: transform 200ms ease;
+}
+
+@media (hover: hover) {
+  .project-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgb(15 27 45 / 0.08);
+  }
+
+  .project-item:hover .scene-badge {
+    transform: scale(1.03);
+  }
+
+  .project-item:hover .buddy {
+    transform: rotate(-4deg);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
 }
 
 .project-item:hover {
@@ -675,7 +703,10 @@ a {
   }
 
   .card:hover,
-  .chip:hover {
+  .chip:hover,
+  .project-item:hover,
+  .project-item:hover .scene-badge,
+  .project-item:hover .buddy {
     transform: none;
   }
 
