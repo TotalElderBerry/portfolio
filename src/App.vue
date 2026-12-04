@@ -36,11 +36,10 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
         </div>
         <div class="md:-order-1">
           <h1 class="hero-title max-w-[21ch] text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-5xl">
-            {{ hero.headline }}
+            {{ hero.greeting }}
           </h1>
           <div class="mt-7 max-w-[65ch]">
-            <p class="text-lg leading-7 text-slate-600 sm:text-xl sm:leading-8">{{ hero.intro }}</p>
-            <p class="mt-5 text-sm font-semibold text-slate-700">{{ hero.stackLine }}</p>
+            <p class="text-lg leading-7 text-slate-600 sm:text-xl sm:leading-8">{{ hero.subtitle }}</p>
             <a class="inline-flex border-b border-slate-700 pb-1 pt-6 text-sm font-semibold text-slate-800" href="#projects">
               Explore selected projects
             </a>

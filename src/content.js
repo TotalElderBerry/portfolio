@@ -1,15 +1,95 @@
 export const AI_TAGS = { tools: 'Built with AI tools', product: 'AI in product' }
 
-export const hero = {
-  experience: { years: '3 years', label: 'of full-stack web development' },
+export const profile = {
+  name: 'Brian Lisondra',
+  title: 'Full-stack developer',
+  status: 'Open to work',
   // DRAFT: Brian to confirm
-  headline: 'Full-stack developer who builds with AI, and builds AI into products.',
-  // DRAFT: Brian to confirm
-  intro:
-    "I'm Brian Keith G. Lisondra. I ship web products end to end with Claude Code and Codex in my workflow, with planning, review and tests in the loop, and I work on products with AI built in, like real-time voice teachers.",
-  // DRAFT: Brian to confirm
-  stackLine: 'Vue · Laravel · Rust · Claude Code · OpenAI Codex',
+  pitch: 'I ship web products end to end, building with AI and building AI into products.',
+  stats: [
+    { value: '3', label: 'Years' },
+    { value: '7', label: 'Products' },
+    { value: '4', label: 'Companies' },
+  ],
 }
+
+export const hero = {
+  greeting: "Hi, I'm Brian",
+  // DRAFT: Brian to confirm
+  subtitle:
+    'Full-stack developer with 3 years of experience who builds with AI, and builds AI into products. Ask my assistant anything about my work.',
+}
+
+export const contact = {
+  email: 'lisondrabrian48@gmail.com',
+  github: 'https://github.com/TotalElderBerry',
+  cv: '/brian-lisondra-cv.pdf',
+}
+
+export const chatScript = [
+  {
+    id: 'who',
+    question: 'Who is Brian?',
+    // DRAFT: Brian to confirm
+    answer:
+      "Brian Keith G. Lisondra is a full-stack web developer with 3 years of experience. He works across Vue, Laravel and Rust, with Claude Code and Codex in his daily workflow, and has done Vue frontend and Laravel backend work across six systems with deployments on AWS. He studied Computer Science at the University of Cebu (2024) and was a Dean's Lister. He's open to new full-stack roles.",
+  },
+  {
+    id: 'built',
+    question: 'What have you built?',
+    // DRAFT: Brian to confirm
+    answer:
+      'Products across four companies: NativeCamp AI teachers (voice AI), Aurora (council planning), SKLoud (AI insights for SK councils), Pagvote (pageant voting), and three online print shops for Glophics.',
+    links: [{ label: 'See projects', href: '#projects' }],
+  },
+  {
+    id: 'ai',
+    question: 'What do you build with AI, and how do you keep it reliable?',
+    // DRAFT: Brian to confirm
+    answer:
+      "Brian integrated the OpenAI Realtime API into NativeCamp's web app to power its voice AI teachers. Aurora uses AI that reads council reports and suggests reports, and SKLoud generates AI insights for SK councils. Every AI-assisted change is reviewed and tested before it ships.",
+  },
+  {
+    id: 'stack',
+    question: "What's your stack?",
+    // DRAFT: Brian to confirm
+    answer:
+      'Front end: Vue, React, JavaScript, HTML and CSS. Back end: Laravel, CakePHP, Node.js, Java Spring Boot and Rust. Flutter and Java for mobile, C, and AWS for delivery. He speaks Cebuano, Tagalog and English, with intermediate Japanese.',
+    links: [{ label: 'See the tools', href: '#skills' }],
+  },
+  {
+    id: 'build',
+    question: 'How do you use Claude Code?',
+    // DRAFT: Brian to confirm
+    answer:
+      "Plan the change in small steps, build with Claude Code or Codex using SKLoud's workflow kits, review every diff, then test and open a pull request.",
+    links: [{ label: 'How I build with AI', href: '#work-with-ai' }],
+  },
+  {
+    id: 'cv',
+    question: 'Can I see your CV?',
+    // DRAFT: Brian to confirm
+    answer: "Sure, it's one click away.",
+    links: [{ label: 'Download CV', href: contact.cv }],
+  },
+  {
+    id: 'hire',
+    question: 'How can I hire Brian?',
+    // DRAFT: Brian to confirm
+    answer: `Email ${contact.email} or find him on GitHub.`,
+    links: [
+      { label: 'Email Brian', href: `mailto:${contact.email}` },
+      { label: 'GitHub', href: contact.github },
+    ],
+  },
+]
+
+export const chatChips = [
+  { label: 'My stack', ask: 'stack' },
+  { label: 'How I build', ask: 'build' },
+  { label: 'Download CV', ask: 'cv' },
+  { label: 'Hire me', ask: 'hire' },
+]
 
 export const workflow = {
   // DRAFT: Brian to confirm
@@ -39,7 +119,7 @@ export const featuredProjects = [
     ai: [AI_TAGS.tools, AI_TAGS.product],
     // DRAFT: Brian to confirm
     aiNote:
-      'Voice AI teachers that hold live English conversation lessons, built on the OpenAI Realtime API.',
+      'Voice AI teachers that hold live English conversation lessons. Brian integrated the OpenAI Realtime API into the web app.',
     scene: 'teacher',
   },
   {
@@ -153,7 +233,7 @@ export const experience = [
   {
     employer: 'Glophics Web Design & Advertising Inc.',
     role: 'Web Developer',
-    dates: 'Jan 2026 — Present',
+    dates: 'Jan 2026 — Oct 2026',
   },
   {
     employer: 'Forty Degrees Celsius Inc.',
