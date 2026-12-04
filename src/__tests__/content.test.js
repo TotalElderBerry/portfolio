@@ -6,6 +6,13 @@ const all = () => [...featuredProjects, ...otherCompanyWork]
 const allText = () => JSON.stringify([hero, profile, workflow, featuredProjects, otherCompanyWork, chatScript])
 
 describe('content', () => {
+  it('featuredCard lists the hero card lines from the spec', () => {
+    expect(content.featuredCard).toEqual([
+      { name: 'NativeCamp AI teachers', tag: 'Voice AI' },
+      { name: 'Aurora', tag: 'Council planning' },
+      { name: 'SKLoud', tag: 'AI insights' },
+    ])
+  })
   it('features NativeCamp first, then Aurora, SKLoud, Pagvote', () => {
     expect(featuredProjects.map(p => p.name)).toEqual(['NativeCamp', 'Aurora', 'SKLoud', 'Pagvote'])
   })

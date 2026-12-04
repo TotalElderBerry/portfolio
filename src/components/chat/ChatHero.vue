@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
-import { chatChips, chatScript, featuredProjects, hero, profile } from '../../content.js'
+import { chatChips, chatScript, featuredCard, hero, profile } from '../../content.js'
 import { useChat } from '../../composables/useChat'
 import { usePointerTrack } from '../../composables/usePointerTrack'
 import { usePrefersReducedMotion } from '../../composables/usePrefersReducedMotion'
@@ -11,7 +11,8 @@ const root = ref(null)
 const stage = ref(null)
 const reduced = usePrefersReducedMotion()
 const { look } = usePointerTrack(root)
-const { view, messages, busy, remaining, botState, lastAnswer, ask, startOver } = useChat(chatScript, { reduced })
+const chat = useChat(chatScript, { reduced })
+const { view, messages, busy, remaining, botState, lastAnswer, startOver } = chat
 
 const question = (id) => chatScript.find((item) => item.id === id)?.question ?? ''
 
@@ -26,7 +27,6 @@ const subtitle = computed(() => {
   }
 })
 
-const featured = featuredProjects.slice(0, 3)
 
 // Glyphs carry U+FE0E so they render as text, never as emoji.
 const chipIcons = {
@@ -44,6 +44,15 @@ const followUps = computed(() => {
 })
 
 const isExternal = (href) => /^https?:/.test(href)
+
+// Asking inside the conversation removes the clicked follow-up; keep focus in the conversation.
+function ask(id) {
+  chat.ask(id)
+  nextTick(() => {
+    if (view.value !== 'chat' || document.activeElement !== document.body) return
+    stage.value?.querySelector('.convo')?.focus({ preventScroll: true })
+  })
+}
 
 function onPrompt(id) {
   if (id == null) startOver()
@@ -96,8 +105,8 @@ function restoreFocus() {
               <div class="card">
                 <button type="button" class="card__ask" :aria-label="`Ask: ${question('built')}`" @click="ask('built')"></button>
                 <ul class="card__list">
-                  <li v-for="project in featured" :key="project.name">
-                    <i aria-hidden="true"></i>{{ project.name }}<small>{{ project.focus }}</small>
+                  <li v-for="item in featuredCard" :key="item.name">
+                    <i aria-hidden="true"></i><span>{{ item.name }}</span><small>{{ item.tag }}</small>
                   </li>
                 </ul>
                 <div class="card__foot">
@@ -121,7 +130,7 @@ function restoreFocus() {
             </div>
           </div>
 
-          <div v-else key="chat" class="convo" tabindex="-1" aria-label="Conversation with Brian's assistant">
+          <div v-else key="chat" class="convo" role="region" tabindex="-1" aria-label="Conversation with Brian's assistant">
             <TransitionGroup name="msg" tag="div" class="convo__list">
               <div v-for="m in messages" :key="m.id" class="msg" :class="`msg--${m.from}`">
                 <RobotAvatar v-if="m.from === 'bot'" class="msg__avatar is-static" :size="30" />

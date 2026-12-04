@@ -106,6 +106,13 @@ export const workflow = {
   commands: ['/devkit:branch', '/devkit:commit', '/devkit:pr'],
 }
 
+// Lines on the hero's Featured work card (spec wording; separate from project `focus`).
+export const featuredCard = [
+  { name: 'NativeCamp AI teachers', tag: 'Voice AI' },
+  { name: 'Aurora', tag: 'Council planning' },
+  { name: 'SKLoud', tag: 'AI insights' },
+]
+
 export const featuredProjects = [
   {
     name: 'NativeCamp',

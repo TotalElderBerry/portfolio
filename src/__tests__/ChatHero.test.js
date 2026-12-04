@@ -67,6 +67,48 @@ describe('ChatHero', () => {
     expect(link.element.closest('button')).toBeNull()
   })
 
+  it('featured work card shows the spec lines', () => {
+    wrapper = mount(ChatHero)
+    const lines = wrapper.findAll('.card__list li').map((li) => [li.find('span').text(), li.find('small').text()])
+    expect(lines).toEqual([
+      ['NativeCamp AI teachers', 'Voice AI'],
+      ['Aurora', 'Council planning'],
+      ['SKLoud', 'AI insights'],
+    ])
+  })
+
+  it('conversation is a labelled region', async () => {
+    wrapper = mount(ChatHero)
+    await wrapper.findAll('button.card__ask')[0].trigger('click')
+    const convo = wrapper.get('.convo')
+    expect(convo.attributes('role')).toBe('region')
+    expect(convo.attributes('aria-label')).toBeTruthy()
+  })
+
+  it('a follow-up click keeps focus in the conversation', async () => {
+    wrapper = mount(ChatHero, { attachTo: document.body })
+    await wrapper.findAll('button.card__ask')[0].trigger('click')
+    await vi.advanceTimersByTimeAsync(fullTime('who'))
+    const btn = wrapper.findAll('.follow button')[0]
+    btn.element.focus()
+    await btn.trigger('click')
+    await nextTick()
+    expect(document.activeElement).toBe(wrapper.get('.convo').element)
+  })
+
+  it('prompt bar starts over once every question is asked', async () => {
+    wrapper = mount(ChatHero)
+    for (const item of chatScript) {
+      await wrapper.get('button.prompt-bar').trigger('click')
+      await vi.advanceTimersByTimeAsync(fullTime(item.id))
+    }
+    expect(meTexts()).toHaveLength(chatScript.length)
+    expect(wrapper.get('button.prompt-bar').attributes('aria-label')).toBe('Start over')
+    await wrapper.get('button.prompt-bar').trigger('click')
+    expect(wrapper.findAll('button.card__ask')).toHaveLength(3)
+    expect(wrapper.findAll('.msg')).toHaveLength(0)
+  })
+
   it('follow-ups exclude asked questions', async () => {
     wrapper = mount(ChatHero)
     await wrapper.findAll('button.card__ask')[0].trigger('click')
