@@ -46,4 +46,5 @@
 .chr-accent-stroke { stroke: var(--accent); }
 .chr-accent-soft { fill: var(--accent-soft); }
 .chr-robot-body { fill: #dfe8f7; }
+.chr-ink { fill: var(--ink); }
 .chr-line { fill: var(--line); }

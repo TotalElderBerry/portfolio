@@ -42,9 +42,9 @@ describe('scenes', () => {
   it('workflow bubble suggests one label per command, in order', () => {
     const w = mount(WorkflowScene, { props: { commands } })
     expect(w.findAll('[data-part="suggestion"]').map((n) => n.text())).toEqual([
-      '\u2726 branch?',
-      '\u2726 commit?',
-      '\u2726 pr?',
+      'branch?',
+      'commit?',
+      'pr?',
     ])
   })
 

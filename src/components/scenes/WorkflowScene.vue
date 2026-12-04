@@ -45,7 +45,7 @@ const suggestion = (cmd) => `${cmd.split(':').pop()}?`
           text-anchor="middle"
           font-size="9"
           font-family="system-ui, sans-serif"
-        >&#10022; {{ suggestion(cmd) }}</text>
+        >{{ suggestion(cmd) }}</text>
       </RobotBuddy>
     </g>
   </SceneFrame>

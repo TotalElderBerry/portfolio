@@ -12,7 +12,7 @@ import RobotBuddy from '../characters/RobotBuddy.vue'
     <g transform="translate(150 12)" data-part="teacher-bubble">
       <rect class="chr-s" x="0" y="0" width="92" height="52" rx="10" fill="#fff" />
       <path class="chr-s" d="M30 52 l8 12 l8 -12" fill="#fff" />
-      <text x="46" y="16" text-anchor="middle" font-size="10" font-weight="600" fill="#0f1b2d" font-family="system-ui, sans-serif">AI teacher</text>
+      <text class="chr-ink" x="46" y="16" text-anchor="middle" font-size="10" font-weight="600" font-family="system-ui, sans-serif">AI teacher</text>
       <rect
         v-for="i in 7"
         :key="i"

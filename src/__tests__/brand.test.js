@@ -33,6 +33,14 @@ describe('brand', () => {
     }
   })
 
+  it('no component contains sparkle glyphs', () => {
+    for (const f of walk(path.join(src, 'components'))) {
+      const text = fs.readFileSync(f, 'utf8')
+      expect(text, f).not.toContain('\u2726')
+      expect(text, f).not.toContain('&#10022;')
+    }
+  })
+
   it('no slop backgrounds remain', () => {
     expect(fs.existsSync(path.join(src, 'components/BackgroundDecor.vue'))).toBe(false)
     expect(css).not.toContain('bg-decor')

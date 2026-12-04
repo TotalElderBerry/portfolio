@@ -17,7 +17,7 @@ const bars = [
     <g transform="translate(152 136)">
       <g class="scn-card" data-part="insight-card">
         <rect class="chr-s" x="0" y="0" width="90" height="70" rx="8" fill="#fff" />
-        <text class="chr-accent" x="10" y="17" font-size="10" font-weight="600" font-family="system-ui, sans-serif">&#10022; Insight</text>
+        <text class="chr-accent" x="10" y="17" font-size="10" font-weight="600" font-family="system-ui, sans-serif">Insight</text>
         <rect
           v-for="(bar, i) in bars"
           :key="bar.x"
