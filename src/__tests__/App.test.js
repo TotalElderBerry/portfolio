@@ -25,13 +25,6 @@ describe('App', () => {
     expect(ids).toEqual(['top', 'work-with-ai', 'projects', 'skills', 'other-work', 'experience'])
   })
 
-  it('hero highlights 3 years of full-stack web development above the headline', () => {
-    const badge = wrapper.find('#top .hero-badge')
-    expect(badge.text()).toBe('3 years of full-stack web development')
-    const hero = wrapper.find('#top').html()
-    expect(hero.indexOf('hero-badge')).toBeLessThan(hero.indexOf('<h1'))
-  })
-
   it('featured rows start with NativeCamp and show its Realtime note', () => {
     expect(rows()[0].find('h3').text()).toContain('NativeCamp')
     expect(rows()[0].text()).toContain('Realtime')

@@ -38,13 +38,12 @@ const suggestion = (cmd) => `${cmd.split(':').pop()}?`
           v-for="(cmd, i) in commands"
           :key="cmd"
           data-part="suggestion"
-          :class="['scn-sug', { 'scn-sug--last': i === commands.length - 1 }]"
+          :class="['scn-sug', 'chr-accent', { 'scn-sug--last': i === commands.length - 1 }]"
           :style="{ '--i': i }"
           x="57"
           y="-8"
           text-anchor="middle"
           font-size="9"
-          fill="#526b82"
           font-family="system-ui, sans-serif"
         >&#10022; {{ suggestion(cmd) }}</text>
       </RobotBuddy>

@@ -9,12 +9,14 @@
 }
 
 :root {
-  --paper: #f7f8fa;
-  --ink: #242930;
-  --heading: #37322d;
-  --muted: #596674;
-  --line: #d9e0e7;
-  --accent: #526b82;
+  --paper: #f7f9fc;
+  --ink: #0f1b2d;
+  --heading: #0f1b2d;
+  --muted: #5b6878;
+  --line: #e3e9f1;
+  --accent: #1f5eff;
+  --accent-soft: #7fb0ff;
+  --tint: #eef3ff;
   font-family: "Source Sans 3", "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -117,24 +119,6 @@ a {
 
 .project-preview {
   display: block;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.hero-badge strong {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--accent);
 }
 
 .project-eyebrow {
@@ -288,60 +272,6 @@ a {
   display: flex;
   justify-content: center;
   min-width: 0;
-}
-
-/* Background: faint dot grid with a few drifting AI sparkles. */
-.has-decor {
-  position: relative;
-  overflow: hidden;
-}
-
-.has-decor > :not(.bg-decor) {
-  position: relative;
-  z-index: 1;
-}
-
-.bg-decor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* The grid sits on its own layer so its fade mask doesn't hide the sparkles. */
-.bg-decor::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#c5ced7 1px, transparent 1.2px);
-  background-size: 20px 20px;
-}
-
-.bg-decor--hero::before {
-  mask-image: radial-gradient(ellipse 65% 85% at 72% 45%, #000 25%, transparent 75%);
-}
-
-.bg-decor--section::before {
-  opacity: 0.7;
-  mask-image: radial-gradient(ellipse 40% 60% at 95% 10%, #000 20%, transparent 70%);
-}
-
-.bg-decor__spark {
-  position: absolute;
-  line-height: 1;
-  animation: bg-decor-drift 9s ease-in-out infinite;
-}
-
-.bg-decor__spark--amber { color: #e8c48a; }
-.bg-decor__spark--mint { color: #9fd0a8; }
-.bg-decor__spark--blue { color: #a8c3e0; }
-
-@keyframes bg-decor-drift {
-  0%, 100% { transform: translateY(0) rotate(0); opacity: 0.5; }
-  50% { transform: translateY(-12px) rotate(20deg); opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-decor__spark { animation: none; opacity: 0.8; }
 }
 
 @media print {

@@ -13,16 +13,16 @@ defineProps({
     <g class="chr-float">
       <g transform="translate(-162 -40)">
         <path class="chr-s" d="M186 58 v-10" fill="none" />
-        <circle class="chr-s chr-glow" cx="186" cy="45" r="4" fill="#e8c48a" />
-        <rect class="chr-s" x="164" y="58" width="44" height="36" rx="10" fill="#d9e0e7" />
+        <circle class="chr-s chr-glow chr-accent-soft" cx="186" cy="45" r="4" />
+        <rect class="chr-s chr-robot-body" x="164" y="58" width="44" height="36" rx="10" />
         <rect class="chr-s" x="170" y="64" width="32" height="22" rx="6" fill="#242930" />
-        <rect class="chr-robot-eye" x="178" y="70" width="4" height="8" rx="2" fill="#9fd0a8" />
-        <rect class="chr-robot-eye" x="190" y="70" width="4" height="8" rx="2" fill="#9fd0a8" />
+        <rect class="chr-robot-eye chr-accent-soft" x="178" y="70" width="4" height="8" rx="2" />
+        <rect class="chr-robot-eye chr-accent-soft" x="190" y="70" width="4" height="8" rx="2" />
         <path class="chr-s" d="M176 100 q10 8 20 0" fill="none" opacity=".35" />
 
         <g v-if="mood === 'wave'" class="chr-robot-arm" data-part="wave-arm">
           <path class="chr-s" d="M208 78 L222 62" fill="none" />
-          <circle class="chr-s" cx="224" cy="59" r="4" fill="#d9e0e7" />
+          <circle class="chr-s chr-robot-body" cx="224" cy="59" r="4" />
         </g>
 
         <g v-if="mood === 'handoff'" class="chr-handoff" data-part="handoff-card">

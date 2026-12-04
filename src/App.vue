@@ -1,6 +1,5 @@
 <script setup>
 import { experience, featuredProjects, hero, otherCompanyWork, skillGroups, workflow } from './content.js'
-import BackgroundDecor from './components/BackgroundDecor.vue'
 import AiTags from './components/AiTags.vue'
 import Reveal from './components/Reveal.vue'
 import HeroScene from './components/scenes/HeroScene.vue'
@@ -16,7 +15,7 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-5 sm:px-8">
+    <div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-5 sm:px-8">
       <a class="wordmark font-semibold tracking-tight" href="#top">Brian Lisondra<span class="accent-dot">.</span></a>
       <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-600 sm:gap-x-4">
         <a href="#work-with-ai">Work with AI</a>
@@ -30,18 +29,16 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero-band has-decor bg-white">
-      <BackgroundDecor variant="hero" />
-      <div class="hero-section mx-auto grid max-w-3xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1fr_240px] lg:py-28">
+    <section id="top" class="hero-band bg-white">
+      <div class="hero-section mx-auto grid max-w-[1120px] items-center gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1fr_240px] lg:py-28">
         <div class="order-first flex justify-center md:order-none md:justify-end">
           <HeroScene />
         </div>
         <div class="md:-order-1">
-          <p class="hero-badge mb-5"><strong>{{ hero.experience.years }}</strong> {{ hero.experience.label }}</p>
           <h1 class="hero-title max-w-[21ch] text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-5xl">
             {{ hero.headline }}
           </h1>
-          <div class="mt-7 max-w-2xl">
+          <div class="mt-7 max-w-[65ch]">
             <p class="text-lg leading-7 text-slate-600 sm:text-xl sm:leading-8">{{ hero.intro }}</p>
             <p class="mt-5 text-sm font-semibold text-slate-700">{{ hero.stackLine }}</p>
             <a class="inline-flex border-b border-slate-700 pb-1 pt-6 text-sm font-semibold text-slate-800" href="#projects">
@@ -52,12 +49,11 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
       </div>
     </section>
 
-    <section id="work-with-ai" class="section-band has-decor border-t border-slate-200 bg-white/60">
-      <BackgroundDecor variant="section" />
-      <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+    <section id="work-with-ai" class="section-band border-t border-slate-200 bg-white/60">
+      <div class="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20">
         <Reveal class="section-heading mb-10">
           <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">How I build with AI</h2>
-          <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600">{{ workflow.intro }}</p>
+          <p class="mt-4 max-w-[65ch] text-base leading-7 text-slate-600">{{ workflow.intro }}</p>
         </Reveal>
         <div class="grid items-center gap-8 md:grid-cols-[1fr_240px]">
           <Reveal as="ol" class="divide-y divide-slate-200 border-y border-slate-200">
@@ -76,9 +72,8 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
       </div>
     </section>
 
-    <section id="projects" class="section-band has-decor border-y border-slate-200 bg-white/60">
-      <BackgroundDecor variant="section" />
-      <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+    <section id="projects" class="section-band border-y border-slate-200 bg-white/60">
+      <div class="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20">
         <Reveal class="section-heading mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Products I helped shape and build</h2>
@@ -124,7 +119,7 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
     </section>
 
     <section id="skills" class="bg-white">
-      <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+      <div class="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20">
         <Reveal class="section-heading mb-10">
           <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Tools for the whole stack</h2>
         </Reveal>
@@ -143,7 +138,7 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
     </section>
 
     <section id="other-work" class="border-y border-slate-200 bg-white/60">
-      <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+      <div class="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20">
         <Reveal class="section-heading mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">Other company work</h2>
@@ -166,7 +161,7 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
       </div>
     </section>
 
-    <section id="experience" class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+    <section id="experience" class="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20">
       <Reveal class="section-heading mb-10">
         <h2 class="section-title text-3xl font-semibold tracking-tight sm:text-4xl">A compact work history</h2>
       </Reveal>
@@ -180,7 +175,7 @@ const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsS
   </main>
 
   <footer class="border-t border-slate-200">
-    <div class="mx-auto flex max-w-3xl flex-col gap-4 px-5 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-4 px-5 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-8">
       <p>© 2026 Brian Keith G. Lisondra · Full Stack Developer</p>
       <a href="https://github.com/TotalElderBerry" target="_blank" rel="noreferrer" aria-label="Visit Brian Lisondra’s GitHub profile (opens in a new tab)" class="font-medium text-slate-900">GitHub <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
     </div>

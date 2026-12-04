@@ -13,7 +13,7 @@
 @keyframes chr-bubble { 0%,35% { opacity: 0; transform: scale(.6) } 45%,85% { opacity: 1; transform: scale(1) } 100% { opacity: 0 } }
 @keyframes chr-handoff { 0%,20% { transform: translateX(0); opacity: 0 } 40%,100% { transform: translateX(8px); opacity: 1 } }
 
-.chr-s { stroke: #242930; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.chr-s { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .chr-eye { transform-box: fill-box; transform-origin: center; animation: chr-blink 4s infinite; }
 .chr-eye--read { animation: chr-blink 4s infinite, chr-read 2s ease-in-out infinite; }
@@ -40,3 +40,10 @@
 @media (prefers-reduced-motion: reduce) {
   .programmer, .programmer *, .buddy, .buddy * { animation: none !important; }
 }
+
+/* SVG presentation attributes don't reliably accept var(), so brand colors live in classes. */
+.chr-accent { fill: var(--accent); }
+.chr-accent-stroke { stroke: var(--accent); }
+.chr-accent-soft { fill: var(--accent-soft); }
+.chr-robot-body { fill: #dfe8f7; }
+.chr-line { fill: var(--line); }
