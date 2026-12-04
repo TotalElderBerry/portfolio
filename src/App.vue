@@ -1,52 +1,37 @@
 <script setup>
-import { experience, featuredProjects, hero, otherCompanyWork, skillGroups, workflow } from './content.js'
+import { contact, experience, featuredProjects, otherCompanyWork, skillGroups, workflow } from './content.js'
 import AiTags from './components/AiTags.vue'
 import Reveal from './components/Reveal.vue'
-import HeroScene from './components/scenes/HeroScene.vue'
+import ChatHero from './components/chat/ChatHero.vue'
 import TeacherScene from './components/scenes/TeacherScene.vue'
 import AuroraScene from './components/scenes/AuroraScene.vue'
 import InsightsScene from './components/scenes/InsightsScene.vue'
 import WorkflowScene from './components/scenes/WorkflowScene.vue'
+import { useScrolled } from './composables/useScrolled'
 
 const scenes = { teacher: TeacherScene, aurora: AuroraScene, insights: InsightsScene }
+const scrolled = useScrolled(24)
 </script>
 
 <template>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header class="site-header">
-    <div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-5 sm:px-8">
+  <header class="site-header" :class="{ 'site-header--scrolled': scrolled }">
+    <div class="site-header__bar mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 sm:px-8">
       <a class="wordmark font-semibold tracking-tight" href="#top">Brian Lisondra<span class="accent-dot">.</span></a>
-      <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-600 sm:gap-x-4">
-        <a href="#work-with-ai">Work with AI</a>
+      <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm sm:gap-x-5">
+        <a href="#work-with-ai">How I build</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#other-work">Other Work</a>
+        <a href="#other-work">Other work</a>
         <a href="#experience">Experience</a>
-        <a href="https://github.com/TotalElderBerry" target="_blank" rel="noreferrer" aria-label="GitHub profile (opens in a new tab)">GitHub <svg class="external-link-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4m-.25-3.75L7.5 8.5"/><path d="M12 8.5v3.25a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75v-6A1.75 1.75 0 0 1 4.25 4h3.25"/></svg></a>
+        <a :href="contact.github" target="_blank" rel="noreferrer" aria-label="GitHub profile (opens in a new tab)">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero-band bg-white">
-      <div class="hero-section mx-auto grid max-w-[1120px] items-center gap-8 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-[1fr_240px] lg:py-28">
-        <div class="order-first flex justify-center md:order-none md:justify-end">
-          <HeroScene />
-        </div>
-        <div class="md:-order-1">
-          <h1 class="hero-title max-w-[21ch] text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-5xl">
-            {{ hero.greeting }}
-          </h1>
-          <div class="mt-7 max-w-[65ch]">
-            <p class="text-lg leading-7 text-slate-600 sm:text-xl sm:leading-8">{{ hero.subtitle }}</p>
-            <a class="inline-flex border-b border-slate-700 pb-1 pt-6 text-sm font-semibold text-slate-800" href="#projects">
-              Explore selected projects
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <ChatHero />
 
     <section id="work-with-ai" class="section-band border-t border-slate-200 bg-white/60">
       <div class="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20">

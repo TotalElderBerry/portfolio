@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import App from '../App.vue'
 
@@ -23,6 +24,45 @@ describe('App', () => {
   it('renders sections in order', () => {
     const ids = wrapper.findAll('main > section').map((s) => s.attributes('id'))
     expect(ids).toEqual(['top', 'work-with-ai', 'projects', 'skills', 'other-work', 'experience'])
+  })
+
+  it('the h1 greets as Brian', () => {
+    const h1s = wrapper.findAll('h1')
+    expect(h1s).toHaveLength(1)
+    expect(h1s[0].text()).toContain("Hi, I'm Brian")
+  })
+
+  it('section headings render in order', () => {
+    const headings = wrapper.findAll('h2').map((h) => h.text())
+    const wanted = ['Products I helped shape and build', 'Tools for the whole stack', 'Other company work']
+    const positions = wanted.map((t) => headings.indexOf(t))
+    for (const p of positions) expect(p).toBeGreaterThanOrEqual(0)
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions)
+  })
+
+  it('nav links point to the sections and GitHub', () => {
+    const links = wrapper.findAll('header nav a').map((a) => [a.text(), a.attributes('href')])
+    expect(links).toEqual([
+      ['How I build', '#work-with-ai'],
+      ['Projects', '#projects'],
+      ['Skills', '#skills'],
+      ['Other work', '#other-work'],
+      ['Experience', '#experience'],
+      ['GitHub ↗', 'https://github.com/TotalElderBerry'],
+    ])
+  })
+
+  it('header becomes scrolled past the threshold', async () => {
+    const header = wrapper.get('header.site-header')
+    expect(header.classes()).not.toContain('site-header--scrolled')
+    window.scrollY = 100
+    window.dispatchEvent(new Event('scroll'))
+    await nextTick()
+    expect(header.classes()).toContain('site-header--scrolled')
+    window.scrollY = 0
+    window.dispatchEvent(new Event('scroll'))
+    await nextTick()
+    expect(header.classes()).not.toContain('site-header--scrolled')
   })
 
   it('featured rows start with NativeCamp and show its Realtime note', () => {
