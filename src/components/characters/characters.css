@@ -13,7 +13,7 @@
 @keyframes chr-bubble { 0%,35% { opacity: 0; transform: scale(.6) } 45%,85% { opacity: 1; transform: scale(1) } 100% { opacity: 0 } }
 @keyframes chr-handoff { 0%,20% { transform: translateX(0); opacity: 0 } 40%,100% { transform: translateX(8px); opacity: 1 } }
 
-.chr-s { stroke: #242930; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.chr-s { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .chr-eye { transform-box: fill-box; transform-origin: center; animation: chr-blink 4s infinite; }
 .chr-eye--read { animation: chr-blink 4s infinite, chr-read 2s ease-in-out infinite; }
@@ -39,4 +39,34 @@
 .scene--paused * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .programmer, .programmer *, .buddy, .buddy * { animation: none !important; }
+}
+
+/* SVG presentation attributes don't reliably accept var(), so brand colors live in classes. */
+.chr-accent { fill: var(--accent); }
+.chr-accent-stroke { stroke: var(--accent); }
+.chr-accent-soft { fill: var(--accent-soft); }
+.chr-robot-body { fill: #dfe8f7; }
+.chr-ink { fill: var(--ink); }
+.chr-line { fill: var(--line); }
+
+/* RobotAvatar (hero chat assistant) */
+@keyframes robot-avatar-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@keyframes robot-avatar-think { 0%,100% { opacity: .4 } 50% { opacity: 1 } }
+@keyframes robot-avatar-bounce { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+
+.chr-robot-screen { fill: #242930; }
+.robot-avatar { display: block; overflow: visible; }
+.robot-avatar__float, .robot-avatar__bounce { transform-box: fill-box; }
+.robot-avatar__float { animation: robot-avatar-float 3s ease-in-out infinite; }
+/* the generic blink would fight the thinking pulse, so only idle and done blink */
+.robot-avatar .robot-avatar__eye { animation: none; }
+.robot-avatar--idle .robot-avatar__eye,
+.robot-avatar--done .robot-avatar__eye { animation: chr-blink 4s infinite; }
+.robot-avatar--thinking .robot-avatar__eye { animation: robot-avatar-think .6s ease-in-out infinite; }
+.robot-avatar--done .robot-avatar__bounce { animation: robot-avatar-bounce .4s ease-out 1; }
+
+.is-static .robot-avatar, .is-static.robot-avatar,
+.is-static .robot-avatar *, .is-static.robot-avatar * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .robot-avatar, .robot-avatar * { animation: none !important; }
 }

@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
-import HeroScene from '../components/scenes/HeroScene.vue'
 import WorkflowScene from '../components/scenes/WorkflowScene.vue'
 import TeacherScene from '../components/scenes/TeacherScene.vue'
 import AuroraScene from '../components/scenes/AuroraScene.vue'
@@ -21,7 +20,6 @@ afterEach(() => {
 describe('scenes', () => {
   it('every scene svg is aria-hidden', () => {
     const all = [
-      mount(HeroScene),
       mount(WorkflowScene, { props: { commands } }),
       mount(TeacherScene),
       mount(AuroraScene),
@@ -42,9 +40,9 @@ describe('scenes', () => {
   it('workflow bubble suggests one label per command, in order', () => {
     const w = mount(WorkflowScene, { props: { commands } })
     expect(w.findAll('[data-part="suggestion"]').map((n) => n.text())).toEqual([
-      '\u2726 branch?',
-      '\u2726 commit?',
-      '\u2726 pr?',
+      'branch?',
+      'commit?',
+      'pr?',
     ])
   })
 
@@ -78,7 +76,7 @@ describe('scenes', () => {
         instances.push(this)
       }
     }
-    const w = mount(HeroScene)
+    const w = mount(AuroraScene)
     instances[0].cb([{ isIntersecting: false }])
     await nextTick()
     expect(w.find('.scene--paused').exists()).toBe(true)

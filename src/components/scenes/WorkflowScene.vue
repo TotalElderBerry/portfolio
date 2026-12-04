@@ -11,7 +11,7 @@ const suggestion = (cmd) => `${cmd.split(':').pop()}?`
 </script>
 
 <template>
-  <SceneFrame v-slot="{ animated }">
+  <SceneFrame :size="320" v-slot="{ animated }">
     <!-- terminal -->
     <g transform="translate(6 6)">
       <rect class="chr-s" x="0" y="0" width="150" height="62" rx="6" fill="#242930" />
@@ -38,15 +38,14 @@ const suggestion = (cmd) => `${cmd.split(':').pop()}?`
           v-for="(cmd, i) in commands"
           :key="cmd"
           data-part="suggestion"
-          :class="['scn-sug', { 'scn-sug--last': i === commands.length - 1 }]"
+          :class="['scn-sug', 'chr-accent', { 'scn-sug--last': i === commands.length - 1 }]"
           :style="{ '--i': i }"
           x="57"
           y="-8"
           text-anchor="middle"
           font-size="9"
-          fill="#526b82"
           font-family="system-ui, sans-serif"
-        >&#10022; {{ suggestion(cmd) }}</text>
+        >{{ suggestion(cmd) }}</text>
       </RobotBuddy>
     </g>
   </SceneFrame>

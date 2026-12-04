@@ -17,9 +17,9 @@ defineProps({
         <path class="chr-s" d="M74 66 Q76 40 100 42 Q126 40 126 66 Q118 54 100 54 Q82 54 74 66Z" fill="#37322d" />
         <template v-if="pose === 'headset'">
           <g data-part="headset">
-            <path class="chr-s" d="M72 70 Q70 38 100 36 Q130 38 128 70" fill="none" stroke="#526b82" stroke-width="3.5" />
-            <rect class="chr-s" x="67" y="64" width="9" height="15" rx="4" fill="#526b82" />
-            <rect class="chr-s" x="124" y="64" width="9" height="15" rx="4" fill="#526b82" />
+            <path class="chr-s chr-accent-stroke" d="M72 70 Q70 38 100 36 Q130 38 128 70" fill="none" stroke-width="3.5" />
+            <rect class="chr-s chr-accent" x="67" y="64" width="9" height="15" rx="4" />
+            <rect class="chr-s chr-accent" x="124" y="64" width="9" height="15" rx="4" />
             <path class="chr-s" d="M72 79 Q76 94 92 92" fill="none" />
           </g>
           <rect class="chr-eye" x="91" y="70" width="3" height="7" rx="1.5" fill="#242930" />
@@ -39,16 +39,16 @@ defineProps({
       </g>
 
       <!-- hoodie -->
-      <path class="chr-s" d="M64 168 Q64 112 100 108 Q136 112 136 168Z" fill="#526b82" />
+      <path class="chr-s chr-accent" d="M64 168 Q64 112 100 108 Q136 112 136 168Z" />
 
       <!-- reading: two report sheets -->
       <template v-if="pose === 'reading'">
         <rect data-part="report" class="chr-s" x="66" y="112" width="34" height="44" rx="2" fill="#fff" transform="rotate(-6 83 134)" />
         <rect data-part="report" class="chr-s" x="100" y="112" width="34" height="44" rx="2" fill="#fff" transform="rotate(6 117 134)" />
-        <rect x="72" y="122" width="22" height="2.5" fill="#d9e0e7" transform="rotate(-6 83 134)" />
-        <rect x="72" y="130" width="18" height="2.5" fill="#d9e0e7" transform="rotate(-6 83 134)" />
-        <rect x="106" y="122" width="22" height="2.5" fill="#d9e0e7" transform="rotate(6 117 134)" />
-        <rect x="106" y="130" width="16" height="2.5" fill="#d9e0e7" transform="rotate(6 117 134)" />
+        <rect class="chr-line" x="72" y="122" width="22" height="2.5" transform="rotate(-6 83 134)" />
+        <rect class="chr-line" x="72" y="130" width="18" height="2.5" transform="rotate(-6 83 134)" />
+        <rect class="chr-line" x="106" y="122" width="22" height="2.5" transform="rotate(6 117 134)" />
+        <rect class="chr-line" x="106" y="130" width="16" height="2.5" transform="rotate(6 117 134)" />
         <circle class="chr-s" cx="68" cy="146" r="6" fill="#e8c4a0" />
         <circle class="chr-s" cx="132" cy="146" r="6" fill="#e8c4a0" />
       </template>
@@ -66,7 +66,7 @@ defineProps({
         </template>
         <circle class="chr-s chr-hand-l" cx="76" cy="150" r="6" fill="#e8c4a0" />
         <g v-if="pose === 'wave'" class="chr-wave-arm" data-part="wave-arm">
-          <path class="chr-s" d="M128 140 L142 104" fill="none" stroke-width="7" stroke="#526b82" />
+          <path class="chr-s chr-accent-stroke" d="M128 140 L142 104" fill="none" stroke-width="7" />
           <circle class="chr-s" cx="142" cy="100" r="6" fill="#e8c4a0" />
         </g>
         <circle v-else class="chr-s chr-hand-r" cx="124" cy="150" r="6" fill="#e8c4a0" />
