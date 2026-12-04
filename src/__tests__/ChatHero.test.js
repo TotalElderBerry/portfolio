@@ -142,6 +142,14 @@ describe('ChatHero', () => {
     expect(live()).toBe(q('who').answer)
   })
 
+  it('live region also announces the answer links', async () => {
+    wrapper = mount(ChatHero)
+    await wrapper.findAll('button.card__ask')[1].trigger('click')
+    await vi.advanceTimersByTimeAsync(600 + 55 * words('built') + 500)
+    const labels = q('built').links.map((l) => l.label).join(', ')
+    expect(wrapper.get('[aria-live]').text()).toBe(`${q('built').answer} Links: ${labels}.`)
+  })
+
   it('reduced motion shows the full answer immediately', async () => {
     window.matchMedia = vi.fn((query) => ({
       matches: query.includes('reduce'),

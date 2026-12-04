@@ -57,7 +57,7 @@ describe('PromptBar', () => {
   it('does not type while paused', async () => {
     const w = mount(PromptBar, { props: { questions, paused: true } })
     await vi.advanceTimersByTimeAsync(2000)
-    expect(text(w)).toBe('')
+    expect(text(w)).toBe(questions[0].question)
   })
 
   it('clears timers on unmount', async () => {
@@ -73,6 +73,23 @@ describe('PromptBar', () => {
     expect(w.attributes('aria-label')).toBe('Start over')
     await w.trigger('click')
     expect(w.emitted('ask')).toEqual([[null]])
+  })
+
+  it('paused shows the question statically and click emits nothing', async () => {
+    const w = mount(PromptBar, { props: { questions, paused: true } })
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(text(w)).toBe(questions[0].question)
+    expect(w.attributes('aria-disabled')).toBe('true')
+    await w.trigger('click')
+    expect(w.emitted('ask')).toBeUndefined()
+  })
+
+  it('does not offer start over while paused with an empty list', async () => {
+    const w = mount(PromptBar, { props: { questions: [], paused: true } })
+    expect(text(w)).toBe('')
+    expect(w.attributes('aria-disabled')).toBe('true')
+    await w.trigger('click')
+    expect(w.emitted('ask')).toBeUndefined()
   })
 
   it('reduced motion shows the first question without typing', async () => {

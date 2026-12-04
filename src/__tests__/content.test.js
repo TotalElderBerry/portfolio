@@ -6,6 +6,9 @@ const all = () => [...featuredProjects, ...otherCompanyWork]
 const allText = () => JSON.stringify([hero, profile, workflow, featuredProjects, otherCompanyWork, chatScript])
 
 describe('content', () => {
+  it('built answer does not claim four companies', () => {
+    expect(chatScript.find(i => i.id === 'built').answer).not.toContain('four companies')
+  })
   it('featuredCard lists the hero card lines from the spec', () => {
     expect(content.featuredCard).toEqual([
       { name: 'NativeCamp AI teachers', tag: 'Voice AI' },

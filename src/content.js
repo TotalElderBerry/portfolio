@@ -40,7 +40,7 @@ export const chatScript = [
     question: 'What have you built?',
     // DRAFT: Brian to confirm
     answer:
-      'Products across four companies: NativeCamp AI teachers (voice AI), Aurora (council planning), SKLoud (AI insights for SK councils), Pagvote (pageant voting), and three online sticker shops for Glophics (Sticker Japan, OzStickerPrinting and StickerDot).',
+      'Seven products across my roles: NativeCamp AI teachers (voice AI), Aurora (council planning), SKLoud (AI insights for SK councils), Pagvote (pageant voting), and three online sticker shops for Glophics (Sticker Japan, OzStickerPrinting and StickerDot).',
     links: [{ label: 'See projects', href: '#projects' }],
   },
   {

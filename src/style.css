@@ -112,9 +112,7 @@ a {
   text-decoration: none;
 }
 
-.accent-dot,
-.project-mark,
-.link-arrow {
+.accent-dot {
   color: var(--accent);
 }
 
@@ -170,7 +168,7 @@ a {
   }
 
   .project-item:hover .buddy {
-    transform: rotate(-4deg);
+    transform: rotate(4deg);
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
@@ -354,9 +352,11 @@ a {
     border-color 200ms ease;
 }
 
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgb(15 27 45 / 0.08);
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgb(15 27 45 / 0.08);
+  }
 }
 
 .card--dark {
@@ -517,8 +517,13 @@ a {
 
 .chip:hover {
   border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgb(15 27 45 / 0.06);
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgb(15 27 45 / 0.06);
+  }
 }
 
 .chip__icon {

@@ -14,6 +14,13 @@ const { look } = usePointerTrack(root)
 const chat = useChat(chatScript, { reduced })
 const { view, messages, busy, remaining, botState, lastAnswer, startOver } = chat
 
+const liveText = computed(() => {
+  if (!lastAnswer.value) return ''
+  const last = [...messages.value].reverse().find((m) => m.from === 'bot')
+  const labels = (last?.links ?? []).map((l) => l.label)
+  return labels.length ? `${lastAnswer.value} Links: ${labels.join(', ')}.` : lastAnswer.value
+})
+
 const question = (id) => chatScript.find((item) => item.id === id)?.question ?? ''
 
 const HIGHLIGHT = '3 years'
@@ -160,7 +167,7 @@ function restoreFocus() {
         </Transition>
       </div>
 
-      <p class="sr-only" aria-live="polite">{{ lastAnswer }}</p>
+      <p class="sr-only" aria-live="polite">{{ liveText }}</p>
 
       <PromptBar :questions="remaining" :paused="busy" @ask="onPrompt" />
       <p class="chat-hero__note">Answers are written by Brian. Nothing here is generated live.</p>

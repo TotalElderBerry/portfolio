@@ -25,8 +25,16 @@ let timer = null
 
 const current = computed(() => props.questions[index.value] ?? null)
 const isEmpty = computed(() => props.questions.length === 0)
-const shownText = computed(() => (isEmpty.value ? EMPTY_TEXT : typed.value))
-const label = computed(() => (current.value ? `Ask: ${current.value.question}` : 'Start over'))
+const canStartOver = computed(() => isEmpty.value && !props.paused)
+const shownText = computed(() => {
+  if (isEmpty.value) return props.paused ? '' : EMPTY_TEXT
+  if (props.paused && !reduced.value) return current.value?.question ?? ''
+  return typed.value
+})
+const label = computed(() => {
+  if (current.value) return `Ask: ${current.value.question}`
+  return canStartOver.value ? 'Start over' : 'Assistant is answering'
+})
 
 function clear() {
   if (timer !== null) clearTimeout(timer)
@@ -87,12 +95,13 @@ watch([reduced, () => props.paused, inView], () => {
 onBeforeUnmount(clear)
 
 function ask() {
+  if (props.paused) return
   emit('ask', current.value ? current.value.id : null)
 }
 </script>
 
 <template>
-  <button ref="root" type="button" class="prompt-bar" :aria-label="label" @click="ask">
+  <button ref="root" type="button" class="prompt-bar" :aria-label="label" :aria-disabled="paused ? 'true' : undefined" @click="ask">
     <span class="prompt-bar__text" aria-hidden="true">{{ shownText }}</span>
     <span class="prompt-bar__row">
       <span class="prompt-bar__pill">Brian's assistant</span>
