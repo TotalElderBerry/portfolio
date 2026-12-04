@@ -22,7 +22,7 @@ function literals(src) {
 // TJ arrays split words with kerning numbers, so a plain substring scan would miss them.
 function pdfText() {
   const raw = fs.readFileSync(file).toString('latin1')
-  const parts = []
+  const parts = [raw] // raw text too: Info dictionary, annotations, non-Flate streams
   const streams = /stream\r?\n([\s\S]*?)\r?\nendstream/g
   let s
   while ((s = streams.exec(raw))) {
@@ -32,7 +32,7 @@ function pdfText() {
     } catch {
       continue // not a Flate stream
     }
-    const ops = /\[((?:\\[\s\S]|[^\]\\])*)\]\s*TJ|(\((?:\\[\s\S]|[^\\)])*\))\s*Tj/g
+    const ops = /\[((?:\((?:\\[\s\S]|[^\\)])*\)|[^\](])*)\]\s*TJ|(\((?:\\[\s\S]|[^\\)])*\))\s*Tj/g
     let o
     while ((o = ops.exec(content))) parts.push(literals(o[1] ?? o[2]))
   }
@@ -49,8 +49,8 @@ describe('public CV', () => {
     // Positive control: proves the extractor can actually read the text.
     expect(text).toContain('Professional Summary')
     expect(text).toContain('lisondrabrian48@gmail.com')
-    for (const s of ['0946', 'June 14', 'Age', 'christianbarral', 'hferolino', '0945', '0927', 'REFERENCES']) {
-      expect(text).not.toContain(s)
+    for (const re of [/0946/, /June 14/, /\bAge\b/, /christianbarral/, /hferolino/, /0945/, /0927/, /\bREFERENCES\b/]) {
+      expect(text).not.toMatch(re)
     }
   })
 })
